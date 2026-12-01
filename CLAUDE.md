@@ -33,6 +33,9 @@
 - Linha 1 B2B: produtos prontos (pagamento avulso/contrato).
 - Linha 2 B2B2C: subscrição mensal (Dr. <nome> IA personalizável).
 - Wizard genérico: pagamento único, qualquer profissão.
+- Linha 4 B2C: conjuntos para o público (ex.: Renovação da casa). Um assistente gratuito
+  como entrada; os restantes por pagamento único por obra. Preço proposto: 29 € por obra,
+  12 meses. Não mostrar o preço enquanto a página estiver «Em preparação».
 
 ## Validação
 - QA visual: usar sempre o alias mutável do Vercel, nunca o link de inspector/snapshot.
