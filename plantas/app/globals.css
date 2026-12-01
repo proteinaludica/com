@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/* Acabamento «Apple»: fundo com profundidade, painéis de vidro, botões com relevo, um azul de seleção e amarelo marcador para avisos. */
+:root {
+  --bg: #f3f2ee;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --mut: #686c72;
+  --rule: #dcdad3;
+  --blue: #1d5bd8;
+  --yel: #fff0a3;
+  --yel-s: #b38900;
+  --neg: #b3261e;
+  --pos: #1e7a34;
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-line: rgba(255, 255, 255, 0.8);
+  --canvas: #eef1f5;
+  --dot: #c9d2de;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --paper: #1d2024;
+    --ink: #e8e9ea;
+    --mut: #9aa0a6;
+    --rule: #33373c;
+    --blue: #6ea0ff;
+    --yel: #4a3f0c;
+    --yel-s: #e8c33a;
+    --neg: #ff8a80;
+    --pos: #7fd08f;
+    --glass: rgba(32, 35, 40, 0.72);
+    --glass-line: rgba(255, 255, 255, 0.08);
+    --canvas: #1b1e22;
+    --dot: #2e333a;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mut: var(--mut);
+  --color-rule: var(--rule);
+  --color-blue: var(--blue);
+  --color-yel: var(--yel);
+  --color-yel-s: var(--yel-s);
+  --color-neg: var(--neg);
+  --color-pos: var(--pos);
+  --font-sans: ui-sans-serif, -apple-system, system-ui, Inter, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: radial-gradient(1400px 900px at 25% 10%, #f6f8fb 0%, #e9edf3 55%, #dfe5ed 100%) fixed;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* Componentes numa camada própria: as classes utilitárias (px-2, w-16…) podem sobrepor-se-lhes */
+@layer components {
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgba(15, 23, 42, 0.04),
+    0 1px 1px rgba(15, 23, 42, 0.06),
+    0 6px 16px -6px rgba(15, 23, 42, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+}
+.btn-sm {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  border-radius: 10px;
+}
+.btn:hover {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgba(15, 23, 42, 0.04),
+    0 1px 1px rgba(15, 23, 42, 0.08),
+    0 10px 22px -8px rgba(15, 23, 42, 0.26);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.1);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.btn-pri,
+.btn.btn-pri {
+  background: linear-gradient(180deg, #5aa2ff 0%, #1e6ff5 55%, #0a55de 100%);
+  border-color: rgba(10, 85, 222, 0.6);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 8px 18px -4px rgba(10, 102, 255, 0.55);
+}
+.btn.btn-pri:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 12px 24px -6px rgba(10, 102, 255, 0.6);
+}
+.btn-danger {
+  color: var(--neg);
+}
+/* Vidro fosco: barras e painéis que flutuam por cima da planta */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 12px 32px rgba(15, 23, 42, 0.12),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+}
+/* Ferramentas: ícone sobre o nome, a ativa em azul com brilho */
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 62px;
+  height: 60px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.85));
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  flex: none;
+}
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tool[aria-selected="true"],
+.tool[aria-pressed="true"] {
+  color: #fff;
+  background: linear-gradient(180deg, #5aa2ff 0%, #1e6ff5 55%, #0a55de 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 8px 18px -4px rgba(10, 102, 255, 0.55);
+}
+/* Botões redondos da barra flutuante (anular, zoom, ecrã inteiro) */
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 18px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pill-btn:hover:not(:disabled) {
+  background: rgba(15, 23, 42, 0.06);
+}
+.pill-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+/* Área da planta: cartão com grelha de pontos */
+.canvas-card {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 12px 32px rgba(15, 23, 42, 0.1);
+}
+.field {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  font-size: 16px; /* evita o zoom automático no iPhone */
+}
+.label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 4px;
+}
+.card {
+  background: var(--paper);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 28px -10px rgba(15, 23, 42, 0.18);
+}
+.field {
+  min-width: 0;
+}
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@layer components {
+/* Modo escuro: o mesmo relevo, em tons de grafite */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: radial-gradient(1400px 900px at 25% 10%, #22262c 0%, #17191d 60%, #121417 100%) fixed;
+  }
+  .btn,
+  .tool {
+    background: linear-gradient(180deg, #2d3138 0%, #23272d 100%);
+    border-color: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+  }
+  .canvas-card {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+}

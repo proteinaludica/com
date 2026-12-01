@@ -1,0 +1,3 @@
+Liberation Sans (Regular e Bold) — SIL Open Font License 1.1.
+Usada para embutir no PDF exportado (m², ×, acentos).
+https://github.com/liberationfonts/liberation-fonts
