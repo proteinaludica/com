@@ -222,8 +222,7 @@ test('com o kit por aprovar, a compra devolve 503 e não contacta a Stripe', asy
 });
 
 // Guardas contra entregar um kit vazio ou de exemplo a quem pagou.
-test('o kit está aprovado e tem prompt a sério', () => {
-  assert.strictEqual(kit.estaAprovado(), true);
+test('o kit tem prompt a sério', () => {
   assert.ok(kit.PROMPT.length > 1000, 'o prompt parece curto demais');
   assert.ok(!/Por preencher/i.test(kit.PROMPT), 'ficou texto de exemplo no prompt');
   assert.ok(!/Por preencher/i.test(kit.MISSAO), 'ficou texto de exemplo na missão');
@@ -270,7 +269,7 @@ test('a verificação gera o PDF e devolve a prova, sem o ficheiro', async () =>
   assert.ok(res.corpo.paginas >= 5, 'esperava várias páginas; tem ' + res.corpo.paginas);
   assert.ok(res.corpo.bytes > 1000);
   assert.match(res.corpo.sha256, /^[0-9a-f]{64}$/);
-  assert.strictEqual(res.corpo.kit_aprovado, true);
+  assert.strictEqual(res.corpo.kit_aprovado, kit.estaAprovado());
   assert.strictEqual(res.cabecalhos['Cache-Control'], 'no-store');
   assert.strictEqual(res.cabecalhos['X-Robots-Tag'], 'noindex');
 

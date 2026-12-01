@@ -11,12 +11,12 @@
 // │ INTERRUPTOR DE SEGURANÇA                                                 │
 // │                                                                          │
 // │ APROVADO = false trava o checkout inteiro: /api/retiroassist-comprar     │
-// │ responde 503 e a Stripe nem chega a ser contactada. Voltar a pôr false   │
-// │ é a forma de fechar a venda sem tirar a página do ar.                   │
+// │ responde 503 e a Stripe nem chega a ser contactada. Pôr false é a forma  │
+// │ de fechar a venda sem tirar a página do ar. Venda FECHADA a 1 Dez 2026.  │
 // └──────────────────────────────────────────────────────────────────────────┘
 'use strict';
 
-const APROVADO = true;
+const APROVADO = false;
 
 // Versão do kit, guardada em cada compra. Subir sempre que o PROMPT mudar,
 // para se saber quem recebeu o quê.
