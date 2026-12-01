@@ -225,6 +225,17 @@
   .mensagem{border-left:3px solid var(--musgo);padding:8px 12px;background:var(--cartao-b);border-radius:4px;color:var(--texto)}
   .cartao-fixo > ol{padding-left:22px;display:flex;flex-direction:column;gap:4px;color:var(--texto-2);font-size:1.05rem}
   .tabela-rolo th:first-child,.tabela-rolo td:first-child{white-space:normal;min-width:130px;max-width:170px}
+
+  /* ---------- Disposição para computador (Renovação da casa) ---------- */
+  @media (min-width:761px){
+    .ren-estado{max-width:640px;margin:0 auto;align-items:center;text-align:center}
+    .ren-estado .estado{align-self:center}
+    .ren-par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+    .ren-quatro.grelha{align-items:start;gap:24px}
+    .ren-lista ul{columns:2;column-gap:40px}
+    .ren-lista li{break-inside:avoid;margin-bottom:6px}
+    .ren-resto{margin-top:8px;max-width:78ch}
+  }
 </style>
 <link rel="stylesheet" href="/styles/casa.css">
 </head>
@@ -264,17 +275,18 @@
 
 <div class="contentor">
   <section class="seccao" aria-label="Estado">
-    <article class="cartao cartao-fixo" style="max-width:640px">
+    <article class="cartao cartao-fixo ren-estado">
       <span class="estado estado-breve"><span class="ponto" aria-hidden="true"></span>Em preparação</span>
       <p>Em preparação. O assistente de orçamentos vai ser gratuito. Ainda não há data de lançamento.</p>
     </article>
   </section>
 
+  <div class="ren-par">
   <section class="seccao" aria-labelledby="como-comeca">
     <div class="seccao-cabeca">
       <h2 id="como-comeca">Como começa</h2>
     </div>
-    <article class="cartao cartao-fixo" style="max-width:640px">
+    <article class="cartao cartao-fixo">
       <p>O dono de obra carrega a planta da casa, em imagem ou em PDF. Pode ser a planta do anúncio, do projecto ou da câmara municipal. Depois indica uma medida real, como o comprimento de uma parede. Com essa medida, a planta fica à escala.</p>
       <p>Sobre a planta, o dono de obra desenha as divisões. A partir daí, o conjunto calcula a área do chão, a área das paredes e a área do tecto de cada divisão. Desconta as portas e as janelas. Usa o pé-direito que o dono de obra indicar.</p>
       <p>Estas medidas servem os quatro assistentes. Ficam na ficha da obra, com a planta.</p>
@@ -285,17 +297,18 @@
     <div class="seccao-cabeca">
       <h2 id="quem-faz">Quem faz o quê</h2>
     </div>
-    <article class="cartao cartao-fixo" style="max-width:640px">
+    <article class="cartao cartao-fixo">
       <p>A IA lê os documentos que o dono de obra entrega: orçamentos em PDF, mensagens, fichas técnicas. Também escreve as perguntas e os rascunhos de mensagens.</p>
       <p>As contas seguem regras fixas. A mesma planta e o mesmo orçamento dão sempre o mesmo resultado. Cada número indica o documento ou a medição de onde veio.</p>
     </article>
   </section>
+  </div>
 
   <section class="seccao" aria-labelledby="o-que-sao">
     <div class="seccao-cabeca">
       <h2 id="o-que-sao">Os quatro assistentes</h2>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px;max-width:640px">
+    <div class="grelha ren-quatro">
       <article class="cartao cartao-fixo">
         <h3>1. Orçamentos</h3>
         <p>O dono de obra entrega dois ou três orçamentos de empreiteiros. O assistente passa-os para um único quadro, por capítulo. Compara as quantidades de cada orçamento com as medidas da planta.</p>
@@ -332,11 +345,12 @@
     </div>
   </section>
 
+  <div class="ren-par">
   <section class="seccao" aria-labelledby="em-conjunto">
     <div class="seccao-cabeca">
       <h2 id="em-conjunto">Como trabalham em conjunto</h2>
     </div>
-    <article class="cartao cartao-fixo" style="max-width:640px">
+    <article class="cartao cartao-fixo">
       <p>Os quatro assistentes partilham a planta e a ficha da obra. O orçamento aceite passa ao calendário, à comunicação e aos materiais. As datas do calendário chegam aos materiais e à comunicação. As alterações combinadas com o empreiteiro voltam ao orçamento e ao calendário. Nenhum dado passa de um assistente a outro sem o dono de obra confirmar. Quem decide é sempre o dono de obra.</p>
     </article>
   </section>
@@ -345,18 +359,19 @@
     <div class="seccao-cabeca">
       <h2 id="para-quem">Para quem é</h2>
     </div>
-    <article class="cartao cartao-fixo" style="max-width:640px">
+    <article class="cartao cartao-fixo">
       <p>Para o dono de obra particular, em casa de habitação própria, com uma obra pequena ou média num edifício existente. Não é preciso saber de obras nem de desenho. Basta ter uma planta da casa e uma medida real.</p>
       <p>Ficam fora do âmbito os empreiteiros, os arquitectos e os gabinetes de projecto, os condomínios, a construção nova e as grandes ampliações.</p>
     </article>
   </section>
+  </div>
 
   <section class="seccao" aria-labelledby="nao-fazem">
     <div class="seccao-cabeca">
       <h2 id="nao-fazem">O que não fazem</h2>
     </div>
-    <article class="cartao cartao-fixo" style="max-width:640px">
-      <div class="lista-casa">
+    <article class="cartao cartao-fixo">
+      <div class="lista-casa ren-lista">
         <ul>
           <li>Não substituem a medição feita na casa. As medidas valem o que vale a planta e a medida real que o dono de obra indicar.</li>
           <li>Não desenham projectos de arquitectura.</li>
