@@ -1,0 +1,608 @@
+{
+ "v": 1,
+ "rooms": [
+  {
+   "id": "roupeiro",
+   "name": "Roupeiro",
+   "type": "arrumos",
+   "pts": [
+    [
+     3.352,
+     3.199
+    ],
+    [
+     5.18,
+     3.199
+    ],
+    [
+     5.18,
+     5.263
+    ],
+    [
+     3.352,
+     5.263
+    ]
+   ]
+  },
+  {
+   "id": "closet",
+   "name": "Closet",
+   "type": "arrumos",
+   "pts": [
+    [
+     5.291,
+     3.199
+    ],
+    [
+     10,
+     3.199
+    ],
+    [
+     10,
+     4.571
+    ],
+    [
+     7.175,
+     4.571
+    ],
+    [
+     7.175,
+     6.648
+    ],
+    [
+     5.291,
+     6.648
+    ]
+   ]
+  },
+  {
+   "id": "wcsuite",
+   "name": "WC suite",
+   "type": "wc",
+   "pts": [
+    [
+     7.313,
+     4.681
+    ],
+    [
+     10,
+     4.681
+    ],
+    [
+     10,
+     6.648
+    ],
+    [
+     7.313,
+     6.648
+    ]
+   ]
+  },
+  {
+   "id": "suite",
+   "name": "Suite",
+   "type": "quarto",
+   "pts": [
+    [
+     10.166,
+     3.199
+    ],
+    [
+     16.191,
+     3.199
+    ],
+    [
+     16.191,
+     6.274
+    ],
+    [
+     11.413,
+     6.274
+    ],
+    [
+     11.413,
+     6.676
+    ],
+    [
+     10.166,
+     6.676
+    ]
+   ]
+  },
+  {
+   "id": "hall",
+   "name": "Hall",
+   "type": "circ",
+   "pts": [
+    [
+     3.352,
+     5.374
+    ],
+    [
+     5.18,
+     5.374
+    ],
+    [
+     5.18,
+     9.917
+    ],
+    [
+     3.352,
+     9.917
+    ]
+   ]
+  },
+  {
+   "id": "sala",
+   "name": "Sala estar / jantar",
+   "type": "sala",
+   "pts": [
+    [
+     5.18,
+     6.759
+    ],
+    [
+     10.194,
+     6.759
+    ],
+    [
+     10.194,
+     14.377
+    ],
+    [
+     5.18,
+     14.377
+    ]
+   ]
+  },
+  {
+   "id": "corredor",
+   "name": "Corredor",
+   "type": "circ",
+   "pts": [
+    [
+     10.332,
+     6.787
+    ],
+    [
+     11.524,
+     6.787
+    ],
+    [
+     11.524,
+     12.188
+    ],
+    [
+     10.332,
+     12.188
+    ]
+   ]
+  },
+  {
+   "id": "q2",
+   "name": "Quarto 2",
+   "type": "quarto",
+   "pts": [
+    [
+     11.634,
+     6.371
+    ],
+    [
+     16.205,
+     6.371
+    ],
+    [
+     16.205,
+     11.911
+    ],
+    [
+     14.449,
+     11.911
+    ],
+    [
+     14.449,
+     11.08
+    ],
+    [
+     11.634,
+     11.08
+    ]
+   ]
+  },
+  {
+   "id": "wccomum",
+   "name": "WC comum",
+   "type": "wc",
+   "pts": [
+    [
+     11.634,
+     11.177
+    ],
+    [
+     14.144,
+     11.177
+    ],
+    [
+     14.144,
+     12.922
+    ],
+    [
+     11.634,
+     12.922
+    ]
+   ]
+  },
+  {
+   "id": "q3",
+   "name": "Quarto 3",
+   "type": "quarto",
+   "pts": [
+    [
+     10.305,
+     12.299
+    ],
+    [
+     11.524,
+     12.299
+    ],
+    [
+     11.524,
+     13.019
+    ],
+    [
+     14.144,
+     13.019
+    ],
+    [
+     14.144,
+     16.814
+    ],
+    [
+     10.305,
+     16.814
+    ]
+   ]
+  },
+  {
+   "id": "cozinha",
+   "name": "Cozinha",
+   "type": "cozinha",
+   "pts": [
+    [
+     1.152,
+     10.186
+    ],
+    [
+     5.055,
+     10.186
+    ],
+    [
+     5.055,
+     14.404
+    ],
+    [
+     1.152,
+     14.404
+    ]
+   ]
+  },
+  {
+   "id": "lavandaria",
+   "name": "Lavandaria",
+   "type": "arrumos",
+   "pts": [
+    [
+     0.886,
+     14.571
+    ],
+    [
+     3.019,
+     14.571
+    ],
+    [
+     3.019,
+     16.898
+    ],
+    [
+     0.886,
+     16.898
+    ]
+   ]
+  },
+  {
+   "id": "varanda",
+   "name": "Varanda",
+   "type": "ext",
+   "pts": [
+    [
+     3.186,
+     14.515
+    ],
+    [
+     10.139,
+     14.515
+    ],
+    [
+     10.139,
+     16.814
+    ],
+    [
+     3.186,
+     16.814
+    ]
+   ]
+  }
+ ],
+ "els": [
+  {
+   "id": "e0",
+   "type": "porta",
+   "label": "Entrada",
+   "x": 3.255,
+   "y": 9.335,
+   "ori": "v",
+   "w": 0.9,
+   "h": 0,
+   "s": 1
+  },
+  {
+   "id": "e1",
+   "type": "porta",
+   "label": "Roupeiro",
+   "x": 4.751,
+   "y": 5.319,
+   "ori": "h",
+   "w": 0.8,
+   "h": 1,
+   "s": -1
+  },
+  {
+   "id": "e2",
+   "type": "correr",
+   "label": "Closet → suite",
+   "x": 10.083,
+   "y": 3.878,
+   "ori": "v",
+   "w": 0.82
+  },
+  {
+   "id": "e3",
+   "type": "porta",
+   "label": "WC suite",
+   "x": 10.083,
+   "y": 6.233,
+   "ori": "v",
+   "w": 0.92,
+   "h": 1,
+   "s": -1
+  },
+  {
+   "id": "e4",
+   "type": "porta",
+   "label": "Suite",
+   "x": 10.831,
+   "y": 6.731,
+   "ori": "h",
+   "w": 0.8,
+   "h": 1,
+   "s": -1
+  },
+  {
+   "id": "e5",
+   "type": "porta",
+   "label": "Quarto 2",
+   "x": 11.579,
+   "y": 7.479,
+   "ori": "v",
+   "w": 0.8,
+   "h": 0,
+   "s": 1
+  },
+  {
+   "id": "e6",
+   "type": "porta",
+   "label": "WC comum",
+   "x": 11.579,
+   "y": 11.828,
+   "ori": "v",
+   "w": 0.8,
+   "h": 0,
+   "s": 1
+  },
+  {
+   "id": "e7",
+   "type": "porta",
+   "label": "Quarto 3",
+   "x": 10.776,
+   "y": 12.244,
+   "ori": "h",
+   "w": 0.79,
+   "h": 0,
+   "s": 1
+  },
+  {
+   "id": "e8",
+   "type": "porta",
+   "label": "Quarto 3 → varanda",
+   "x": 10.222,
+   "y": 15.18,
+   "ori": "v",
+   "w": 1.02,
+   "h": 0,
+   "s": 1
+  },
+  {
+   "id": "e9",
+   "type": "porta",
+   "label": "Cozinha → sala",
+   "x": 5.118,
+   "y": 11.994,
+   "ori": "v",
+   "w": 0.8,
+   "h": 0,
+   "s": -1
+  },
+  {
+   "id": "e10",
+   "type": "porta",
+   "label": "Cozinha → varanda",
+   "x": 3.781,
+   "y": 14.46,
+   "ori": "h",
+   "w": 0.95,
+   "h": 0,
+   "s": -1
+  },
+  {
+   "id": "e11",
+   "type": "porta",
+   "label": "Lavandaria",
+   "x": 2.632,
+   "y": 14.488,
+   "ori": "h",
+   "w": 0.77,
+   "h": 1,
+   "s": 1
+  },
+  {
+   "id": "e12",
+   "type": "vao",
+   "label": "Sala ↔ corredor (porta?)",
+   "x": 10.263,
+   "y": 9.986,
+   "ori": "v",
+   "w": 1.02
+  },
+  {
+   "id": "e13",
+   "type": "janela",
+   "label": "Janela cozinha",
+   "x": 1.066,
+   "y": 12.244,
+   "ori": "v",
+   "w": 3.88,
+   "d": 0.17
+  },
+  {
+   "id": "e14",
+   "type": "janela",
+   "label": "Janela suite",
+   "x": 16.277,
+   "y": 4.737,
+   "ori": "v",
+   "w": 1.97,
+   "d": 0.17
+  },
+  {
+   "id": "e15",
+   "type": "janela",
+   "label": "Janela quarto 2",
+   "x": 16.288,
+   "y": 10.776,
+   "ori": "v",
+   "w": 2.22,
+   "d": 0.17
+  },
+  {
+   "id": "e16",
+   "type": "janela",
+   "label": "Janela quarto 3",
+   "x": 12.632,
+   "y": 16.898,
+   "ori": "h",
+   "w": 1.99,
+   "d": 0.17
+  },
+  {
+   "id": "e17",
+   "type": "janela",
+   "label": "Janela lavandaria",
+   "x": 3.102,
+   "y": 15.457,
+   "ori": "v",
+   "w": 1.59,
+   "d": 0.17
+  },
+  {
+   "id": "e18",
+   "type": "janela",
+   "label": "Janela sala",
+   "x": 5.734,
+   "y": 14.446,
+   "ori": "h",
+   "w": 0.99,
+   "d": 0.15
+  },
+  {
+   "id": "e19",
+   "type": "janela",
+   "label": "Janela sala",
+   "x": 8.324,
+   "y": 14.446,
+   "ori": "h",
+   "w": 3.07,
+   "d": 0.15
+  },
+  {
+   "id": "e20",
+   "type": "pilar",
+   "label": "Pilar",
+   "x": 6.537,
+   "y": 14.488,
+   "ori": "h",
+   "w": 0.5,
+   "lock": 1
+  },
+  {
+   "id": "e21",
+   "type": "courette",
+   "label": "Courette (prumada)",
+   "x": 3.573,
+   "y": 6.122,
+   "ori": "v",
+   "w": 0.38,
+   "d": 1.38,
+   "lock": 1
+  },
+  {
+   "id": "e22",
+   "type": "bastidor",
+   "label": "Bastidor",
+   "x": 3.615,
+   "y": 7.493,
+   "ori": "v",
+   "w": 0.47,
+   "d": 1.3,
+   "lock": 1
+  },
+  {
+   "id": "e23",
+   "type": "courette",
+   "label": "Courette (prumada)",
+   "x": 1.496,
+   "y": 10.499,
+   "ori": "h",
+   "w": 0.66,
+   "d": 0.61,
+   "lock": 1
+  },
+  {
+   "id": "e24",
+   "type": "courette",
+   "label": "Courette (prumada)",
+   "x": 13.947,
+   "y": 13.283,
+   "ori": "h",
+   "w": 0.3,
+   "d": 0.36,
+   "lock": 1
+  }
+ ],
+ "meta": {
+  "imovel": "FX Flat · Imóvel 1 · T3 · Beco Madureira, Funchal",
+  "unidades": "metros",
+  "origem": "retraçado de planta_arquitetura.png (1148×1040 px), escala 36,1 px/m pela largura da sala 4,96 m medida no local",
+  "criterio_area": "faces interiores das paredes, margem ±3 %",
+  "data": "2026-11-30"
+ }
+}

@@ -9,3 +9,6 @@ criar-app/
 # Testes: correm com node --test e não são páginas nem funções. Sem esta linha,
 # a Vercel conta cada api/*.test.js como função e o plano Hobby só aceita 12.
 api/*.test.js
+# plantas/ é a app HomeArch (Next.js). Só será publicada por um projecto próprio da Vercel
+# (Root Directory "plantas"); o site principal não deve servir os ficheiros dela.
+plantas/
