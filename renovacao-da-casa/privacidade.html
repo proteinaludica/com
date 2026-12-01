@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Privacidade · Renovação da casa · Proteína Lúdica</title>
+<meta name="description" content="Que dados entram nos assistentes digitais IA da Renovação da casa, para onde vão, quanto tempo ficam e como se apagam.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://proteinaludica.com/renovacao-da-casa/privacidade">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://proteinaludica.com/renovacao-da-casa/privacidade">
+<meta property="og:title" content="Privacidade · Renovação da casa · Proteína Lúdica">
+<meta property="og:description" content="Que dados entram nos assistentes digitais IA da Renovação da casa, para onde vão, quanto tempo ficam e como se apagam.">
+<meta property="og:locale" content="pt_PT">
+<link rel="stylesheet" href="/styles/fontes.css">
+<link rel="stylesheet" href="/styles/acessibilidade.css">
+<link rel="stylesheet" href="/styles/marca.css">
+<style>
+  :root{
+    /* ---- fundo e tinta (mesma paleta da homepage) ---- */
+    --fundo:#12261c;            /* verde-escuro Laurissilva — nunca preto puro */
+    --fundo-cartao:#0d1d15;
+    --texto:#f2f4ec;
+    --texto-forte:#f6f8f0;
+    --texto-2:rgba(242,244,236,.78);
+    --texto-3:rgba(242,244,236,.7);
+    --texto-4:rgba(242,244,236,.72);
+    --texto-5:rgba(242,244,236,.68);
+    --texto-nav:rgba(242,244,236,.75);
+
+    --musgo-claro:#c9e4a8;
+    --musgo-hover:#e2f2ca;
+
+    --linha:rgba(201,228,168,.16);
+    --linha-suave:rgba(201,228,168,.14);
+    --linha-cartao:rgba(201,228,168,.18);
+    --contorno-cta:rgba(201,228,168,.5);
+
+    --largura:1360px;
+    --margem:72px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    font-size:1.1875rem;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Arial, 'Helvetica Neue', Helvetica, sans-serif;font-weight:400;letter-spacing:0}
+  a{color:var(--musgo-claro);text-decoration:none}
+  a:hover{color:var(--musgo-hover)}
+  :focus-visible{outline:3px solid var(--musgo-claro);outline-offset:2px;border-radius:4px}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ---------- Cabeçalho (igual ao da homepage) ---------- */
+  header{border-bottom:1px solid var(--linha-suave)}
+  .barra{
+    display:flex;align-items:center;gap:30px;
+    padding:26px var(--margem);
+    max-width:var(--largura);margin:0 auto;
+  }
+  .marca{
+    font-family:Arial, 'Helvetica Neue', Helvetica, sans-serif;font-size:1.5463rem;
+    letter-spacing:0;margin-right:auto;color:var(--texto);
+  }
+  .marca:hover{color:var(--texto)}
+  .nav-desktop{display:flex;gap:30px;font-size:1.1504rem}
+  .nav-desktop a{color:var(--texto-nav)}
+  .nav-desktop a:hover{color:var(--texto)}
+  .nav-cta{
+    border:1.5px solid var(--contorno-cta);color:var(--musgo-claro);
+    border-radius:999px;padding:10px 22px;font-size:1.1504rem;font-weight:600;
+    transition:background .15s ease;white-space:nowrap;
+  }
+  .nav-cta:hover{background:rgba(201,228,168,.12);color:var(--musgo-claro)}
+
+  .menu-btn{
+    display:none;flex-direction:column;gap:4px;
+    background:none;border:0;padding:6px 4px;cursor:pointer;
+  }
+  .menu-btn span{width:20px;height:2px;background:var(--musgo-claro);border-radius:999px;display:block}
+  #menu-movel{border-top:1px solid var(--linha-suave);padding:8px var(--margem) 20px}
+  #menu-movel a{
+    display:block;padding:14px 2px;color:var(--texto-nav);
+    font-size:1.2246rem;border-bottom:1px solid var(--linha-suave);
+  }
+  #menu-movel a:hover{color:var(--texto)}
+  #menu-movel .nav-cta{
+    display:block;margin-top:16px;text-align:center;border-bottom:0;
+    padding:14px 22px;color:var(--musgo-claro);
+  }
+
+  /* ---------- Corpo do documento ---------- */
+  .wrap{max-width:780px;margin:0 auto;padding:72px var(--margem) 40px}
+  .etiqueta{
+    font-size:1rem;color:var(--texto-5);
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  h1{font-size:3.25rem;line-height:1.08;color:var(--texto-forte);margin:14px 0 0;text-wrap:pretty}
+  .data-topo{margin:20px 0 0;font-size:1.1133rem;color:var(--texto-4)}
+  .abertura{font-size:1.4102rem;line-height:1.6;color:var(--texto-2);margin:32px 0 0;text-wrap:pretty}
+
+  .seccao{border-top:1px solid var(--linha-suave);margin-top:52px;padding-top:32px}
+  .numero{
+    display:block;font-size:1.0391rem;font-weight:600;color:var(--musgo-claro);
+    letter-spacing:.16em;margin-bottom:10px;
+  }
+  h2{font-size:2.101rem;line-height:1.15;color:var(--texto-forte);text-wrap:pretty}
+  h3{
+    font-family:Arial, 'Helvetica Neue', Helvetica, sans-serif;font-weight:600;letter-spacing:0;
+    font-size:1.2617rem;color:var(--texto-forte);margin:30px 0 8px;
+  }
+  h3 .sub{color:var(--musgo-claro);font-weight:600;margin-right:8px}
+  p{margin:16px 0 0;font-size:1.2246rem;line-height:1.65;color:var(--texto-3)}
+  .seccao > p:first-of-type{margin-top:18px}
+  strong{color:var(--texto-forte);font-weight:600}
+
+  ul{margin:16px 0 0;padding-left:22px;color:var(--texto-3)}
+  li{margin-bottom:9px;font-size:1.2246rem;line-height:1.6}
+  li::marker{color:var(--musgo-claro)}
+
+  .cartao{
+    background:var(--fundo-cartao);border:1px solid var(--linha-cartao);
+    border-radius:16px;padding:24px 26px;margin-top:22px;
+  }
+  .cartao p:first-child{margin-top:0}
+
+  .ficha{list-style:none;padding:0;margin:22px 0 0}
+  .ficha li{
+    display:flex;gap:20px;padding:12px 0;margin:0;
+    border-bottom:1px solid var(--linha-suave);
+  }
+  .ficha li:last-child{border-bottom:0}
+  .ficha .rotulo{
+    flex:0 0 190px;color:var(--texto-5);font-size:1.0391rem;
+    letter-spacing:.08em;text-transform:uppercase;line-height:1.5;
+  }
+  .ficha .valor{color:var(--texto-2);min-width:0;overflow-wrap:anywhere}
+
+  .quebra{overflow-wrap:anywhere}
+
+  /* ---------- Rodapé ---------- */
+  footer{
+    border-top:1px solid var(--linha);
+    max-width:780px;margin:56px auto 0;padding:32px var(--margem) 64px;
+  }
+  .versao{font-size:1.1133rem;color:var(--texto-4)}
+  .legal{margin:14px 0 0;font-size:1.0391rem;line-height:1.6;color:var(--texto-5)}
+  .legal a{color:var(--texto-4)}
+  .legal a:hover{color:var(--texto-2)}
+
+  /* ---------- Ecrãs estreitos ---------- */
+  @media (max-width:1080px){
+    :root{--margem:40px}
+    h1{font-size:2.75rem}
+  }
+  @media (max-width:860px){
+    :root{--margem:22px}
+    .nav-desktop{display:none}
+    .barra > .nav-cta{display:none}
+    .menu-btn{display:flex}
+    .barra{padding:18px var(--margem);gap:0}
+    .marca{font-size:1.2617rem}
+
+    .wrap{padding:38px var(--margem) 26px}
+    h1{font-size:2.15rem;line-height:1.14}
+    .abertura{font-size:1.2617rem;margin-top:24px}
+    .data-topo{font-size:1.0391rem}
+    .seccao{margin-top:38px;padding-top:26px}
+    h2{font-size:1.725rem}
+    h3{font-size:1.2246rem;margin-top:26px}
+    p,li{font-size:1.1875rem}
+    .cartao{padding:20px 18px;border-radius:14px}
+    .ficha li{flex-direction:column;gap:4px;padding:11px 0}
+    .ficha .rotulo{flex:none;font-size:1rem;letter-spacing:.1em}
+    footer{margin-top:38px;padding:26px var(--margem) 48px}
+  }
+  .seccao ol{list-style:decimal;padding-left:22px;margin:8px 0 14px;color:var(--texto-2,inherit)}
+  .seccao ol li{margin:4px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <a class="marca" href="/"><img class="marca-logo" src="/logo-marca.png" alt="" width="44" height="44">Proteína Lúdica</a>
+    <nav class="nav-desktop" aria-label="Navegação principal">
+      <a href="/catalogo">Assistentes prontos</a>
+      <a href="/#quem-somos">Quem somos</a>
+      <a href="/#faq">Perguntas frequentes</a>
+    </nav>
+    <a class="nav-cta" href="https://criar.proteinaludica.com">Criar o meu assistente</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav id="menu-movel" hidden aria-label="Navegação principal">
+    <a href="/catalogo">Assistentes prontos</a>
+    <a href="/#quem-somos">Quem somos</a>
+    <a href="/#faq">Perguntas frequentes</a>
+    <a class="nav-cta" href="https://criar.proteinaludica.com">Criar o meu assistente</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <span class="etiqueta">Documento legal</span>
+  <h1>Política de Privacidade · Renovação da casa</h1>
+  <p class="data-topo">Em vigor a partir do lançamento do serviço.</p>
+
+  <p class="abertura">Esta página descreve o que acontece aos dados de quem usa os assistentes digitais IA da Renovação da casa: o que é recolhido, para onde vai, quanto tempo fica e como se apaga. A <a href="/privacidade">política geral do sítio proteinaludica.com</a> continua a aplicar-se ao resto do sítio.</p>
+
+  <section class="seccao">
+    <span class="numero">01</span>
+    <h2>Quem trata os dados</h2>
+    <p>O responsável pelo tratamento é a Proteína Lúdica, Lda.</p>
+    <ul class="ficha">
+      <li><span class="rotulo">Responsável</span><span class="valor">Proteína Lúdica, Lda.</span></li>
+      <li><span class="rotulo">NIF</span><span class="valor">514411520</span></li>
+      <li><span class="rotulo">Sede</span><span class="valor">Seixal · Região Autónoma da Madeira · Portugal</span></li>
+      <li><span class="rotulo">Contacto</span><span class="valor"><a href="mailto:info@proteinaludica.com">info@proteinaludica.com</a></span></li>
+    </ul>
+    <p>A aplicação foi desenvolvida e é mantida por um programador independente, que actua como subcontratante da Proteína Lúdica. O subcontratante só trata dados por instrução da Proteína Lúdica e ao abrigo de um contrato escrito. Não usa os dados para fins próprios.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">02</span>
+    <h2>Que dados entram</h2>
+    <p>O dono de obra decide o que entrega. Os dados podem incluir:</p>
+    <ol><li>O endereço de correio electrónico da conta.</li><li>A planta da casa, em imagem ou em PDF, e as medidas indicadas.</li><li>Os orçamentos dos empreiteiros.</li><li>As mensagens trocadas com o empreiteiro, incluindo conversas de WhatsApp e correio electrónico.</li><li>As notas de visita, as fotografias e as fichas técnicas.</li><li>As datas, as verbas e as escolhas de materiais.</li></ol>
+    <p>Estes documentos podem conter dados de outras pessoas, como nomes e contactos de empreiteiros. O dono de obra só deve entregar o que precisa para a obra. Antes de entregar, pode apagar ou tapar os dados de terceiros.</p>
+    <p>A planta pode mostrar a morada ou a disposição da casa. A aplicação não pede a morada e não a usa.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">03</span>
+    <h2>Para que servem</h2>
+    <p>Os dados servem apenas para os assistentes funcionarem: medir a planta, comparar orçamentos, organizar o calendário, preparar mensagens e comparar materiais. Não são vendidos. Não são cedidos a terceiros para fins comerciais. Não servem para publicidade nem para criar perfis.</p>
+    <p>A base legal é a execução do contrato com o dono de obra, incluindo a versão gratuita.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">04</span>
+    <h2>Para onde vão</h2>
+    <h3><span class="sub">4.1</span> Alojamento</h3>
+    <p>A aplicação corre na Vercel, numa conta da Proteína Lúdica.</p>
+    <h3><span class="sub">4.2</span> Base de dados</h3>
+    <p>Os dados ficam numa base de dados Supabase na Irlanda, dentro da União Europeia, separada de qualquer outro projecto. Cada dono de obra só vê as suas obras.</p>
+    <h3><span class="sub">4.3</span> IA</h3>
+    <p>Quando um assistente lê um documento ou escreve uma mensagem, o conteúdo necessário segue para a API da Anthropic. A Anthropic apaga automaticamente os pedidos e as respostas até 30 dias depois de os receber. Quando os sistemas de segurança da Anthropic assinalam um pedido como contrário às regras de utilização, o conteúdo pode ficar até 2 anos. A Anthropic não usa estes pedidos para treinar modelos.</p>
+    <h3><span class="sub">4.4</span> Contas por regras fixas</h3>
+    <p>As contas feitas por regras fixas, como as áreas e os alertas de quantidades, correm na própria aplicação e não saem para a IA.</p>
+    <h3><span class="sub">4.5</span> Envio de emails</h3>
+    <p>Os emails da conta saem através da Resend.</p>
+    <h3><span class="sub">4.6</span> Pagamentos</h3>
+    <p>Os assistentes pagos pagam-se nas páginas do Stripe ou da IfthenPay. Os dados do cartão nunca passam pelos servidores da Proteína Lúdica.</p>
+    <h3><span class="sub">4.7</span> Fora da União Europeia</h3>
+    <p>Alguns fornecedores têm sede fora da União Europeia. Nesses casos, a transferência assenta nas cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">05</span>
+    <h2>Quanto tempo ficam</h2>
+    <p>Os dados de cada obra ficam enquanto a conta estiver activa.</p>
+    <p>O dono de obra pode apagar uma obra ou a conta inteira a qualquer momento. O apagamento remove a planta, os documentos e as medidas.</p>
+    <p>Os dados de pagamento ficam pelo prazo que a lei fiscal exige.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">06</span>
+    <h2>Segurança</h2>
+    <p>O acesso exige conta com palavra-passe. A ligação é cifrada. Os ficheiros ficam num armazenamento privado e só abrem por ligações temporárias.</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">07</span>
+    <h2>Direitos</h2>
+    <p>Quem usa o serviço pode pedir acesso, correcção, apagamento, limitação, portabilidade e oposição. O pedido faz-se para <a href="mailto:info@proteinaludica.com">info@proteinaludica.com</a>. A resposta chega no prazo de um mês.</p>
+    <p>Também pode apresentar queixa à Comissão Nacional de Protecção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">www.cnpd.pt</a>).</p>
+  </section>
+
+  <section class="seccao">
+    <span class="numero">08</span>
+    <h2>Alterações</h2>
+    <p>Quando esta política mudar, a data no topo muda. As alterações importantes são avisadas por email antes de entrarem em vigor.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="versao">Renovação da casa · v1.0</p>
+  <p class="legal">© 2026 Proteína Lúdica, Lda. · NIF 514411520 · Região Autónoma da Madeira, Portugal · <a href="/">Início</a> · <a href="/privacidade">Privacidade do sítio</a> · <a href="/renovacao-da-casa">Renovação da casa</a> · <a href="/conformidade">Conformidade</a> · <a href="/termos">Termos</a> · <a href="mailto:info@proteinaludica.com">info@proteinaludica.com</a></p>
+</footer>
+
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu-movel');
+  if(!btn || !menu) return;
+  function fechar(){ btn.setAttribute('aria-expanded','false'); menu.hidden = true; }
+  btn.addEventListener('click', function(){
+    var aberto = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!aberto));
+    menu.hidden = aberto;
+  });
+  menu.addEventListener('click', function(e){ if(e.target.closest('a')) fechar(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fechar(); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 860) fechar(); });
+})();
+</script>
+
+</body>
+</html>
