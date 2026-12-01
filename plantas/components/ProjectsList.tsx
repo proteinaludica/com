@@ -206,8 +206,8 @@ export function ProjectsList() {
       {/* Assinatura, como na Home App */}
       <footer className="flex flex-col items-center gap-2 pt-8 text-center">
         <LogoMark size={48} />
-        <span className="text-[22px] font-bold tracking-tight">HomeArch</span>
-        <span className="text-[11px] font-medium uppercase tracking-[0.38em] text-mut">Armas Ornelas</span>
+        <span className="text-[22px] font-bold tracking-tight">Renovação da casa</span>
+        <span className="text-[11px] font-medium uppercase tracking-[0.38em] text-mut">Proteína Lúdica</span>
       </footer>
     </main>
   );

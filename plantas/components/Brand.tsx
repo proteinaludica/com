@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Cores da marca HomeArch: azul-planta (como as plantas de arquiteto antigas). */
+/** Cores do logótipo: azul-planta (como as plantas de arquiteto antigas). */
 export const BRAND = { tile: "#E3ECFB", ink: "#1D5FD6", deep: "#0B2E6F" };
 
 /** O «H de paredes»: duas paredes, uma parede a meio com a abertura e o arco de uma porta. */
@@ -26,13 +26,13 @@ export function LogoMark({ size = 40, shadow = false, className = "" }: { size?:
 export function Lockup({ size = 84 }: { size?: number }) {
   return (
     <div className="flex items-center gap-4">
-      <LogoMark size={size} shadow />
+      <LogoMark size={size} shadow className="flex-none" />
       <div className="flex min-w-0 flex-col gap-1.5 leading-none">
-        <span className="text-[34px] font-extrabold tracking-[-0.03em] sm:text-[40px]" style={{ color: "var(--ink)" }}>
-          HomeArch
+        <span className="text-[26px] font-extrabold tracking-[-0.03em] sm:text-[40px]" style={{ color: "var(--ink)" }}>
+          Renovação da casa
         </span>
-        <span className="text-[15px] text-mut sm:text-[16px]">Interactive floor plan editor</span>
-        <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-mut/80">Armas Ornelas</span>
+        <span className="text-[15px] text-mut sm:text-[16px]">Carregue a planta da casa, indique uma medida real e veja as áreas de cada divisão.</span>
+        <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.32em] text-mut/80">Proteína Lúdica</span>
       </div>
     </div>
   );
@@ -41,7 +41,7 @@ export function Lockup({ size = 84 }: { size?: number }) {
 /** Botão do logo nas barras de cima (editor e 3D): volta ao início. */
 export function BrandLink() {
   return (
-    <Link href="/" aria-label="HomeArch — início" className="flex-none rounded-[11px] transition active:scale-95">
+    <Link href="/" aria-label="Renovação da casa — início" className="flex-none rounded-[11px] transition active:scale-95">
       <LogoMark size={40} />
     </Link>
   );
