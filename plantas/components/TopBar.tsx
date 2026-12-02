@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { LogoMark } from "./Brand";
 
 /**
- * Barra de cima: caminho (HomeArch / projeto / piso) e, à direita, controlos extra (ex.: versões no editor).
+ * Barra de cima: caminho (Renovação da casa / projeto / piso) e, à direita, controlos extra (ex.: versões no editor).
  * Tudo numa só linha: o caminho encolhe (corta com «…») para os controlos caberem.
  */
 export function TopBar({ crumbs = [], children }: { crumbs?: { href?: string; label: string }[]; children?: ReactNode }) {
@@ -14,7 +14,7 @@ export function TopBar({ crumbs = [], children }: { crumbs?: { href?: string; la
       <nav className="flex min-w-0 flex-1 items-center gap-x-2 overflow-hidden whitespace-nowrap">
         <Link href="/" className="flex shrink-0 items-center gap-2 text-[17px] font-bold tracking-tight">
           <LogoMark size={30} />
-          HomeArch
+          Renovação da casa
         </Link>
         {crumbs.map((c, i) => (
           <span key={i} className={`flex min-w-0 items-center gap-2 text-mut ${i === crumbs.length - 1 ? "shrink" : "shrink-[2]"}`}>
