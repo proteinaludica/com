@@ -26,5 +26,15 @@
       "destination": "/catalogo#escritorio",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/renovacao-da-casa/app",
+      "destination": "https://plantas.proteinaludica.com/renovacao-da-casa/app"
+    },
+    {
+      "source": "/renovacao-da-casa/app/:path*",
+      "destination": "https://plantas.proteinaludica.com/renovacao-da-casa/app/:path*"
+    }
   ]
 }
