@@ -26,6 +26,8 @@
 ## Infra (não inventar/assumir)
 - DNS: Squarespace (NÃO Cloudflare, NÃO Google Cloud DNS).
 - Repo único: proteinaludica/com — fonte para todos os projectos Vercel.
+  Excepção: a Renovação da casa (projecto Vercel homearch-plantas) vive em
+  proteinaludica/renovacao-da-casa.
 - criar.proteinaludica.com serve criar-app/index.html via Root Directory na Vercel.
 - Stack: Vercel + Supabase EU + Resend + Stripe + IfthenPay. Sem Cloud Run.
 
