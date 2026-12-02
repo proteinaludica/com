@@ -1,7 +1,0 @@
-# Ficheiros que não são publicados pelo projecto Vercel «homearch-plantas».
-# Sem este ficheiro, a Vercel usaria o .vercelignore da raiz, que exclui plantas/.
-node_modules/
-.next/
-.env*
-*.test.*
-ORIGEM.md
