@@ -70,27 +70,31 @@ const GUIAS = {
     titulo: 'Guia de instalação — Gemini',
     passos: [
       {
-        heading: 'Passo 1 — Aceder',
-        texto: 'Em gemini.google.com, na barra lateral esquerda, clique em "Veja alguns Gems" e depois em "Novo Gem".',
+        heading: 'Passo 1 — Criar a competência',
+        texto: 'Em gemini.google.com, na barra lateral, clique em "Personalizar" e depois em "Competências". Se "Personalizar" não aparecer, clique primeiro em "Mais". No topo da página, clique em "Criar" e depois em "Criar manualmente".',
       },
       {
-        heading: 'Passo 2 — Campo "Nome"',
-        texto: 'Copie e cole:',
+        heading: 'Passo 2 — Nome',
+        texto: 'Copie e cole. O Gemini ajusta sozinho o formato do nome:',
         copiar: 'nome_assistente',
       },
       {
-        heading: 'Passo 3 — Campo "Descrição"',
-        texto: 'Copie e cole:',
+        heading: 'Passo 3 — Descrição',
+        texto: 'A descrição diz ao Gemini quando deve usar esta competência. Copie e cole:',
         copiar: 'missao',
       },
       {
-        heading: 'Passo 4 — Campo "Instruções"',
-        texto: 'Copie o texto completo abaixo, cole-o no campo e clique no botão de gravar ("Guardar" ou "Salvar", conforme o idioma da conta):',
+        heading: 'Passo 4 — Instruções',
+        texto: 'Copie e cole o texto completo abaixo:',
         copiar: 'prompt_completo',
       },
       {
-        heading: 'Nota — "Experiência pessoal" (opcional)',
-        texto: 'Para que o Gemini mantenha o mesmo tom fora deste Gem, cole parte das instruções em Definições e ajuda > Experiência pessoal > "As suas instruções para o Gemini". Esta opção só vale fora dos Gems e exige uma conta Google pessoal.',
+        heading: 'Por fim — Gravar e usar',
+        texto: 'No topo, clique em "Criar". Para usar, escreva / na caixa da conversa e escolha a competência.',
+      },
+      {
+        heading: 'Nota — contas de trabalho ou de escola',
+        texto: 'As competências pedem uma conta Google pessoal e 18 anos ou mais. Numa conta de trabalho ou de escola que ainda mostre os Gems, crie um Gem e cole os mesmos textos.',
       },
     ],
   },
@@ -98,27 +102,26 @@ const GUIAS = {
     titulo: 'Guia de instalação — ChatGPT',
     passos: [
       {
-        heading: 'Passo 1 — Aceder',
-        texto: 'Em chatgpt.com, clique em "Explorar GPTs", depois em "Criar" e abra o separador "Configure".',
+        heading: 'Passo 1 — Criar o projecto',
+        texto: 'Em chatgpt.com, na barra lateral, clique em "Novo projeto".',
       },
       {
-        heading: 'Passo 2 — Campo "Name"',
-        texto: 'Copie e cole:',
+        heading: 'Passo 2 — Nome do projecto',
+        texto: 'Copie, cole e confirme a criação:',
         copiar: 'nome_assistente',
       },
       {
-        heading: 'Passo 3 — Campo "Description"',
-        texto: 'Copie e cole:',
-        copiar: 'missao',
-      },
-      {
-        heading: 'Passo 4 — Campo "Instructions"',
-        texto: 'Copie e cole o texto completo abaixo:',
+        heading: 'Passo 3 — Instruções do projecto',
+        texto: 'Na página do projecto, clique nos três pontos do canto superior direito e escolha "Definições do projeto". Copie o texto completo abaixo, cole-o nas instruções e grave:',
         copiar: 'prompt_completo',
       },
       {
-        heading: 'Nota — "Custom Instructions" da conta (opcional)',
-        texto: 'Para manter o mesmo tom fora deste GPT, cole parte das instruções em Definições > Personalização > "Custom Instructions". Esta opção existe também na versão gratuita. Criar um GPT próprio exige uma conta paga (Plus ou superior).',
+        heading: 'Para usar',
+        texto: 'Abra o projecto e comece a conversa lá dentro. As instruções só valem nas conversas do projecto.',
+      },
+      {
+        heading: 'Nota — instruções da conta (opcional)',
+        texto: 'Para manter o mesmo tom fora deste projecto, cole parte das instruções nas instruções personalizadas da conta, em Definições > Personalização. Os projectos existem em todos os planos, incluindo o gratuito.',
       },
     ],
   },
@@ -151,12 +154,12 @@ const PASSO_EXEMPLOS = {
     texto: 'Na página do Projecto, em "Project knowledge", carregue o ficheiro exemplos.txt descarregado no fim do preenchimento.',
   },
   gemini: {
-    heading: 'Passo 5 — Conhecimento do Gem (ficheiro de exemplos)',
-    texto: 'No mesmo ecrã, em "Conhecimento", carregue o ficheiro exemplos.txt descarregado no fim do preenchimento. Depois grave de novo.',
+    heading: 'Passo 5 — Ficheiro de exemplos',
+    texto: 'No mesmo ecrã, no topo, adicione o ficheiro exemplos.txt descarregado no fim do preenchimento.',
   },
   gpt: {
-    heading: 'Passo 5 — Campo "Knowledge" (ficheiro de exemplos)',
-    texto: 'Em "Knowledge", clique em "Upload files" e carregue o ficheiro exemplos.txt descarregado no fim do preenchimento.',
+    heading: 'Passo 4 — Ficheiro de exemplos',
+    texto: 'Na página do projecto, adicione aos ficheiros o exemplos.txt descarregado no fim do preenchimento.',
   },
   fallback: {
     heading: null,
