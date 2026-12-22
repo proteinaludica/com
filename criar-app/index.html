@@ -3581,9 +3581,9 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   // ChatGPT, Claude e Gemini seguem o Passo 1 dos guias em PDF (api/gerar-pdf-instalacao.js).
   // O passo-a-passo completo continua a ser o guia do Kit.
   const ONDE_COLAR = {
-    gpt: 'No ChatGPT: em chatgpt.com, abra "Explorar GPTs", depois "Criar" e o separador "Configure". Cole no campo "Instructions".',
+    gpt: 'No ChatGPT: em chatgpt.com, clique em "Novo projeto" e dê-lhe o nome do assistente. Nos três pontos do projecto, abra "Definições do projeto" e cole o texto nas instruções.',
     claude: 'No Claude: em claude.ai, abra "Projects" e depois "Create Project". Cole no campo "Instruções".',
-    gemini: 'No Gemini: em gemini.google.com, abra "Gems" e depois "Novo Gem". Cole no campo "Instruções".',
+    gemini: 'No Gemini: em gemini.google.com, abra "Personalizar" e depois "Competências". Clique em "Criar" e em "Criar manualmente". Cole o texto nas instruções.',
     // Copilot, Perplexity e Mistral: segundo a documentação oficial de cada um
     // (Microsoft Learn "Agent Builder", Perplexity Help Center "What are
     // Projects?", Mistral docs "Le Chat · Agents"). No Perplexity, os Spaces
@@ -3606,7 +3606,9 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
 
   // Limite das instruções em cada ferramenta, em caracteres. Só entram as
   // ferramentas com limite conhecido; as outras não mostram aviso.
-  const LIMITE_INSTRUCOES = { gemini: 4000, gpt: 8000, copilot: 8000 };
+  // O Gemini saiu em Dez 2026: os 4000 eram dos Gems, e a Google não publica
+  // limite para as instruções das competências.
+  const LIMITE_INSTRUCOES = { gpt: 8000, copilot: 8000 };
 
   function valorExemplos() {
     const el = document.getElementById('f-exemplos');

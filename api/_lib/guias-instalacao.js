@@ -53,27 +53,31 @@ const GUIAS = [
     titulo: 'Guia de instalação — Gemini',
     passos: [
       {
-        heading: 'Passo 1 — Aceder',
-        texto: 'Em gemini.google.com, na barra lateral esquerda, "Veja alguns Gems" > "Novo Gem".',
+        heading: 'Passo 1 — Criar a competência',
+        texto: 'Em gemini.google.com, na barra lateral, clique em "Personalizar" e depois em "Competências". Se "Personalizar" não aparecer, clique primeiro em "Mais". No topo da página, clique em "Criar" e depois em "Criar manualmente".',
       },
       {
-        heading: 'Passo 2 — Campo "Nome"',
-        texto: 'Copiar e colar:',
+        heading: 'Passo 2 — Nome',
+        texto: 'Copie e cole. O Gemini ajusta sozinho o formato do nome:',
         copiar: 'nome_assistente',
       },
       {
-        heading: 'Passo 3 — Campo "Descrição"',
-        texto: 'Copiar e colar:',
+        heading: 'Passo 3 — Descrição',
+        texto: 'A descrição diz ao Gemini quando deve usar esta competência. Copie e cole:',
         copiar: 'missao',
       },
       {
-        heading: 'Passo 4 — Campo "Instruções"',
-        texto: 'Copiar e colar o texto completo abaixo, depois clicar em "Salvar":',
+        heading: 'Passo 4 — Instruções',
+        texto: 'Copie e cole o texto completo abaixo:',
         copiar: 'prompt_completo',
       },
       {
-        heading: 'Nota — "Experiência pessoal" (opcional)',
-        texto: 'Se quiser que o Gemini mantenha o mesmo tom fora deste Gem, pode colar parte das instruções em Definições e ajuda > Experiência pessoal > "As suas instruções para o Gemini" — não se aplica dentro de Gems, só fora deles. Exige conta Google pessoal.',
+        heading: 'Por fim — Gravar e usar',
+        texto: 'No topo, clique em "Criar". Para usar, escreva / na caixa da conversa e escolha a competência.',
+      },
+      {
+        heading: 'Nota — contas de trabalho ou de escola',
+        texto: 'As competências pedem uma conta Google pessoal e 18 anos ou mais. Numa conta de trabalho ou de escola que ainda mostre os Gems, crie um Gem e cole os mesmos textos.',
       },
     ],
   },
@@ -81,27 +85,26 @@ const GUIAS = [
     titulo: 'Guia de instalação — ChatGPT',
     passos: [
       {
-        heading: 'Passo 1 — Aceder',
-        texto: 'Em chatgpt.com, "Explorar GPTs" > "Criar" > aba "Configure".',
+        heading: 'Passo 1 — Criar o projecto',
+        texto: 'Em chatgpt.com, na barra lateral, clique em "Novo projeto".',
       },
       {
-        heading: 'Passo 2 — Campo "Name"',
-        texto: 'Copiar e colar:',
+        heading: 'Passo 2 — Nome do projecto',
+        texto: 'Copie, cole e confirme a criação:',
         copiar: 'nome_assistente',
       },
       {
-        heading: 'Passo 3 — Campo "Description"',
-        texto: 'Copiar e colar:',
-        copiar: 'missao',
-      },
-      {
-        heading: 'Passo 4 — Campo "Instructions"',
-        texto: 'Copiar e colar o texto completo abaixo:',
+        heading: 'Passo 3 — Instruções do projecto',
+        texto: 'Na página do projecto, clique nos três pontos do canto superior direito e escolha "Definições do projeto". Copie o texto completo abaixo, cole-o nas instruções e grave:',
         copiar: 'prompt_completo',
       },
       {
-        heading: 'Nota — "Custom Instructions" da conta (opcional)',
-        texto: 'Se quiser manter o mesmo tom fora deste GPT, pode colar parte das instruções em Definições > Personalização > "Custom Instructions" — disponível mesmo na versão gratuita. Criar um GPT dedicado exige conta paga (Plus ou superior).',
+        heading: 'Para usar',
+        texto: 'Abra o projecto e comece a conversa lá dentro. As instruções só valem nas conversas do projecto.',
+      },
+      {
+        heading: 'Nota — instruções da conta (opcional)',
+        texto: 'Para manter o mesmo tom fora deste projecto, cole parte das instruções nas instruções personalizadas da conta, em Definições > Personalização. Os projectos existem em todos os planos, incluindo o gratuito.',
       },
     ],
   },
