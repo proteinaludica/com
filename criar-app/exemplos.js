@@ -181,6 +181,36 @@
     }
   };
 
+  /* ────────────────────────────────────────────────────────────────
+     INSTRUÇÕES GERAIS — as cinco perguntas do modo geral
+     Os números são os das secções que emprestam a caixa (4, 5, 7, 12, 13).
+     Falam da ferramenta e de quem a usa, e não de um assistente. Cerca de
+     40 palavras por resposta, para caberem nos 1500 caracteres do ChatGPT.
+     ──────────────────────────────────────────────────────────────── */
+  var GERAIS = {
+    saude: {
+      4: "Trabalho na recepção de um consultório, na Madeira. Respondo a pedidos de marcação, preparo avisos e organizo a agenda da semana.",
+      5: "Cordial e calmo. Em português europeu, com frases curtas e sem siglas por explicar.",
+      7: "Respostas curtas, com a conclusão primeiro. Quando houver passos a dar, usa uma lista numerada.",
+      12: "Nunca inventa horários, preços nem contactos. Nunca dá conselhos de saúde. Nunca decide por mim.",
+      13: "Pergunta antes de responder. Quando não tem a certeza, escreve 'por confirmar'."
+    },
+    escritorio: {
+      4: "Tenho um escritório de contabilidade com três pessoas, na Madeira. Escrevo sobretudo emails a clientes e listas de documentos em falta.",
+      5: "Cordial e directo. Em português europeu, sem estrangeirismos. Explica cada sigla na primeira vez que a usa.",
+      7: "Respostas curtas, com a conclusão primeiro. O que falta vai em lista, um item por linha.",
+      12: "Nunca inventa factos, datas nem valores. Nunca interpreta a lei por mim. Nunca decide por mim.",
+      13: "Pergunta antes de responder. Quando não tem a certeza, escreve 'por confirmar'."
+    },
+    comercio: {
+      4: "Tenho um restaurante familiar, na Madeira. Respondo a reservas, escrevo avisos aos clientes e preparo listas de compras.",
+      5: "Simpático e directo. Em português europeu, com palavras simples.",
+      7: "Respostas curtas, prontas a enviar. Listas só quando ajudam.",
+      12: "Nunca inventa preços, horários nem pratos. Nunca promete descontos. Nunca decide por mim.",
+      13: "Pergunta antes de responder. Quando não tem a certeza, escreve 'por confirmar'."
+    }
+  };
+
   /* Áreas que usam os exemplos de outra área.
      AREA_ALTERNATIVA — apagar a linha "outro" para "Outro" passar a usar
      os seus próprios exemplos, definidos no bloco acima. */
@@ -197,9 +227,9 @@
   };
 
   /* Devolve o exemplo de uma secção, ou null se ainda estiver por escrever. */
-  function obterExemplo(area, numeroDaSeccao) {
+  function obterExemplo(area, numeroDaSeccao, geral) {
     var chave = AREA_ALTERNATIVA[area] || area;
-    var bloco = EXEMPLOS[chave];
+    var bloco = (geral ? GERAIS : EXEMPLOS)[chave];
     if (!bloco) return null;
     var texto = bloco[numeroDaSeccao];
     if (!texto || texto === POR_ESCREVER) return null;
@@ -208,6 +238,7 @@
 
   global.PL_EXEMPLOS = {
     dados: EXEMPLOS,
+    gerais: GERAIS,
     rotulos: AREA_ROTULOS,
     porEscrever: POR_ESCREVER,
     obter: obterExemplo
