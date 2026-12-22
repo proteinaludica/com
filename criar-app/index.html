@@ -3853,8 +3853,9 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   // ─── Mudar de modo ───
   function modoDoEndereco() {
     try {
-      if (new URLSearchParams(window.location.search).get('tipo') === 'tarefa') return 'tarefa';
+      const params = new URLSearchParams(window.location.search);
       // Quem tem acesso Pro (pagamento ou encomenda) vem criar um assistente.
+      if (params.get('tipo') === 'tarefa' || params.get('acesso')) return 'tarefa';
       return sessionStorage.getItem('pl_proToken') ? 'tarefa' : null;
     } catch (e) { return null; }
   }
