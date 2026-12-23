@@ -3669,10 +3669,11 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   };
   // Instruções gerais: definições da conta, sem projecto nem competência.
   const ONDE_COLAR_GERAL = {
-    gpt: 'No ChatGPT: abra as definições, entre na personalização e cole o texto nas instruções personalizadas.',
-    claude: 'No Claude: abra as definições da conta e cole o texto nas instruções gerais.',
-    gemini: 'No Gemini: abra as definições e cole o texto nas instruções para o Gemini.',
-    copilot: 'No Copilot: abra as definições, entre na personalização e cole o texto nas instruções personalizadas.',
+    // Confirmado na ajuda oficial de cada ferramenta em 23 Dez 2026.
+    gpt: 'No ChatGPT, num computador: abra as Definições e entre em Personalização. Nas instruções personalizadas, escolha ChatGPT, cole o texto e guarde. No telemóvel, o caminho pode ter outro nome.',
+    claude: 'No Claude: clique nas suas iniciais, abra as Definições e entre na parte da sua conta. Cole o texto em Instruções.',
+    gemini: 'No Gemini: abra Definições e ajuda, depois Inteligência pessoal e Instruções para o Gemini. Clique em Adicionar, cole o texto e envie. A Google pede uma conta pessoal e pode exigir um plano pago.',
+    copilot: 'No Copilot, com conta Microsoft 365: abra os três pontos, as definições da conversa e a personalização. Nas instruções personalizadas, cole o texto e guarde.',
   };
   function escreverOndeColar() {
     const el = document.getElementById('outputOnde');
@@ -3837,7 +3838,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   const S3_TEXTOS = {
     geral: {
       titulo: 'As instruções gerais estão <em>prontas.</em>',
-      sub: 'Copie o texto e cole-o nas definições da ferramenta escolhida. Vale para todas as conversas novas.'
+      sub: 'Copie o texto e cole-o nas definições da ferramenta escolhida. Vale para todas as conversas.'
     },
     tarefa: {
       titulo: 'O assistente digital IA está <em>pronto.</em>',

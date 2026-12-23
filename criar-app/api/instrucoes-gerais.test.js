@@ -30,3 +30,10 @@ test('os exemplos do assistente continuam iguais', () => {
   assert.match(janela.PL_EXEMPLOS.obter('escritorio', 1), /Assistente de Prazos/);
   assert.strictEqual(janela.PL_EXEMPLOS.obter('escritorio', 1, true), null);
 });
+
+test('os passos finais dizem onde colar e não limitam o texto às conversas novas', () => {
+  assert.doesNotMatch(html, /conversas novas/);
+  const passos = html.match(/const ONDE_COLAR_GERAL = \{([\s\S]*?)\n  \};/)[1];
+  assert.match(passos, /gpt: .*escolha ChatGPT.*guarde/);
+  assert.match(passos, /gemini: .*Instruções para o Gemini.*plano pago/);
+});
