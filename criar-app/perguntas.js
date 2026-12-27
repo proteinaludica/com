@@ -21,8 +21,9 @@
    pedido    pedido de exemplo
    resposta  o que a IA responderia. tem(g, i): a opção i do grupo g está
              escolhida. Cada opção tem de mudar a resposta (o teste confirma).
-   ia        só na tarefa: regra de escrita e tecto do Bob Pro
-             (família A/B/C/D, palavras, orientação). Sem "ia", não há Bob Pro.
+   ia        regra de escrita e tecto do Bob Pro (família, palavras,
+             orientação). Família G nas instruções gerais, A/B/C/D na tarefa.
+             Sem "ia", não há Bob Pro.
    ══════════════════════════════════════════════════════════════════════ */
 (function (global) {
   'use strict';
@@ -56,7 +57,8 @@
         var ajuda = so(tem, 1, ['escrever uma mensagem', 'perceber um texto', 'resumir um texto', 'organizar uma lista', 'aprender uma coisa nova']);
         return 'Olá. ' + (ajuda.length ? 'Posso ajudar a ' + junta(ajuda, 'ou') + '.' : 'Em que posso ajudar?')
           + (vida.length ? ' Dou exemplos ' + junta(vida, 'e') + '.' : '');
-      } },
+      },
+      ia: ['G', 60, 'Dizer o que a pessoa faz e em que quer ajuda.'] },
 
     { campo: 'f-tom', titulo: 'Como deve a IA falar consigo?', cab: 'Tom',
       dica: 'Por exemplo: Usa frases curtas e explica as siglas.',
@@ -82,7 +84,8 @@
           : (pt ? 'a válvula de seccionamento' : 'o registro de gaveta');
         var abre = tem(1, 0) ? 'Que maçada, mas resolve-se. ' : tem(1, 1) ? '' : tem(1, 2) ? 'Compreendo a situação. ' : 'Boa pergunta. ';
         return abre + verbos[0] + ' ' + agua + ' e ' + verbos[1] + ' ' + (pt ? 'o canalizador' : 'o encanador') + '.';
-      } },
+      },
+      ia: ['G', 30, 'Dizer como a ferramenta trata a pessoa, em que tom fala e que palavras usa.'] },
 
     { campo: 'f-estilo', titulo: 'Como quer as respostas?', cab: 'Formato',
       dica: 'Por exemplo: Usa letras maiúsculas só nos títulos.',
@@ -106,7 +109,8 @@
         return { antes: frases([tem(2, 0) && 'O segredo é cozer bem os legumes.', seguido && passos.join(' ')]),
           passos: seguido ? null : passos, numerada: tem(1, 0),
           depois: tem(2, 1) ? 'Por exemplo: cenoura, batata e couve.' : '' };
-      } },
+      },
+      ia: ['G', 35, 'Dizer o tamanho, a forma e a ordem das respostas.'] },
 
     { campo: 'f-redline', titulo: 'O que nunca deve fazer?', cab: 'O que nunca se faz',
       dica: 'Comece por "Nunca". Por exemplo: Nunca usa palavras em inglês.',
@@ -124,7 +128,8 @@
           tem(0, 0) ? 'Não sei o preço certo.' : 'Custa 45 €.',
           tem(0, 1) ? 'Peça dois orçamentos e escolha.' : 'Mande já arranjar.',
           tem(0, 3) && 'Não me envie dados do banco.']);
-      } },
+      },
+      ia: ['G', 45, 'Fixar o que a ferramenta nunca faz. Cada limite é uma frase que começa por "Nunca".'] },
 
     { campo: 'f-emerg', titulo: 'E quando a IA não sabe?', cab: 'Quando falta informação',
       dica: 'Por exemplo: Avisa-me quando a informação for antiga.',
@@ -138,7 +143,8 @@
       resposta: function (tem) {
         return frases([tem(0, 1) && 'Não sei o horário certo.', tem(0, 0) && 'Qual é a farmácia?', tem(0, 2) && 'Pode confirmar por telefone.'])
           || 'Abre às 9 horas.';
-      } },
+      },
+      ia: ['G', 35, 'Dizer o que a ferramenta faz quando não sabe ou quando falta informação.'] },
 
     // ── Opcionais ──
     { campo: 'f-destinos', titulo: 'Para quem escreve mais vezes?', cab: 'Para quem escrevo',
@@ -157,7 +163,8 @@
           'A um colega: Hoje chego mais tarde. Podes começar sem mim?',
           'A um serviço: Informo que hoje chego mais tarde à marcação.']);
         return ditas.length ? { ditas: ditas } : 'Hoje chego tarde.';
-      } },
+      },
+      ia: ['G', 35, 'Dizer para quem a pessoa escreve mais vezes. Indicar as pessoas pela relação, sem nomes.'] },
 
     { campo: 'f-linguagem', titulo: 'Que linguagem quer evitar?', cab: 'Linguagem',
       dica: 'Por exemplo: Não uses pontos de exclamação.',
@@ -171,7 +178,8 @@
       resposta: function (tem) {
         return (tem(0, 0) ? 'Reunião' : 'Meeting') + ' amanhã às 10 horas, sobre o '
           + (tem(0, 1) ? 'RGPD, a lei da protecção de dados' : 'RGPD') + '.' + (tem(0, 2) ? '' : ' 🎉👍');
-      } },
+      },
+      ia: ['G', 30, 'Dizer que palavras, sinais ou expressões a ferramenta evita.'] },
 
     { campo: 'f-cuidados', titulo: 'Que cuidados quer com os dados?', cab: 'Dados pessoais',
       dica: 'Por exemplo: Lembra-me de apagar os números de telefone.',
@@ -183,7 +191,8 @@
       pedido: 'A Maria Silva faltou. Escreve um aviso.',
       resposta: function (tem) {
         return (tem(0, 0) ? 'Atenção: escreveu o nome de uma pessoa. ' : '') + (tem(0, 1) ? 'A M. S.' : 'A Maria Silva') + ' faltou hoje.';
-      } },
+      },
+      ia: ['G', 35, 'Dizer que cuidados tem a ferramenta com dados pessoais.'] },
 
     { campo: 'f-emconta', titulo: 'O que deve ter sempre em conta?', cab: 'A ter em conta',
       dica: 'Por exemplo: Vivo numa ilha. As entregas demoram mais.',
@@ -199,7 +208,8 @@
           + (tem(0, 0) ? 'Em Portugal, trata-se com o IMT.' : 'Depende do país onde vive.');
         var b = 'Confirme os documentos antes de ir.';
         return tem(0, 1) ? { ditas: [a, b] } : a + ' ' + b;
-      } }
+      },
+      ia: ['G', 40, 'Juntar pormenores do dia-a-dia que a ferramenta tem sempre em conta.'] }
   ];
 
   var TAREFA = [

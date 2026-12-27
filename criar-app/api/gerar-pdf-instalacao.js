@@ -36,7 +36,14 @@ function cortar(v, max) {
   return (v == null ? '' : String(v)).trim().slice(0, max);
 }
 
-// ─────────── MAPEAMENTO PLATAFORMA (Ecrã 1) → GUIA ───────────
+// Há dois guias. Este ficheiro gera os dois:
+//   tarefa — o assistente para uma tarefa, que se cola num projecto (GUIAS);
+//   geral  — as instruções gerais, que se colam nas definições da conta
+//            (GUIAS_GERAIS). Não fica na base de dados: segue por email e na
+//            resposta ao pedido.
+const NOTA_GERAIS = 'Este texto serve só para esta tarefa. As instruções gerais são outro texto e colam-se nas definições da conta. Pode criá-las, sem custo, em criar.proteinaludica.com.';
+
+// ─────────── MAPEAMENTO PLATAFORMA → GUIA DA TAREFA ───────────
 const GUIAS = {
   claude: {
     titulo: 'Guia de instalação — Claude Projects',
@@ -61,8 +68,8 @@ const GUIAS = {
         copiar: 'prompt_completo',
       },
       {
-        heading: 'Nota — personalização de conta (opcional)',
-        texto: 'Para que parte destas instruções (por exemplo, o tom de voz) valha também fora deste Projecto, cole essa parte em Definições > Perfil > Instruções de conta. Este passo não é obrigatório.',
+        heading: 'Nota — instruções gerais',
+        texto: NOTA_GERAIS,
       },
     ],
   },
@@ -120,8 +127,8 @@ const GUIAS = {
         texto: 'Abra o projecto e comece a conversa lá dentro. As instruções só valem nas conversas do projecto.',
       },
       {
-        heading: 'Nota — instruções da conta (opcional)',
-        texto: 'Para manter o mesmo tom fora deste projecto, cole parte das instruções nas instruções personalizadas da conta, em Definições > Personalização. Os projectos existem em todos os planos, incluindo o gratuito.',
+        heading: 'Nota — instruções gerais',
+        texto: NOTA_GERAIS + ' Os projectos existem em todos os planos, incluindo o gratuito.',
       },
     ],
   },
@@ -139,6 +146,57 @@ const GUIA_FALLBACK = {
     },
   ],
 };
+
+// ─────────── GUIA DAS INSTRUÇÕES GERAIS ───────────
+// Os menus são os mesmos do ecrã final (ONDE_COLAR_GERAL, em index.html).
+const COLAR_GERAIS = {
+  gpt: {
+    nome: 'ChatGPT',
+    abrir: 'Num computador, abra chatgpt.com e entre na sua conta.',
+    chegar: 'Abra as Definições e entre em Personalização. Nas instruções personalizadas, escolha ChatGPT.',
+  },
+  claude: {
+    nome: 'Claude',
+    abrir: 'Num computador, abra claude.ai e entre na sua conta.',
+    chegar: 'Clique nas suas iniciais e abra as Definições. Entre na parte da sua conta e procure a caixa Instruções.',
+  },
+  gemini: {
+    nome: 'Gemini',
+    abrir: 'Num computador, abra gemini.google.com e entre com uma conta Google pessoal.',
+    chegar: 'Abra Definições e ajuda e depois Inteligência pessoal. Escolha Instruções para o Gemini e clique em Adicionar.',
+    nota: 'A Google pode exigir um plano pago para usar as instruções.',
+  },
+  copilot: {
+    nome: 'Copilot',
+    abrir: 'Num computador, abra o Copilot com a conta Microsoft 365.',
+    chegar: 'Clique nos três pontos e abra as definições da conversa. Entre na personalização e procure as instruções personalizadas.',
+  },
+};
+const COLAR_GERAIS_OUTRA = {
+  nome: '',
+  abrir: 'Num computador, abra a ferramenta de IA e entre na sua conta.',
+  chegar: 'Abra as definições. Procure uma caixa chamada "instruções" ou "personalização".',
+};
+const LIMITE_GPT_GRATUITO = 1500;
+
+function guiaGeral(plataforma, texto) {
+  const chave = cortar(plataforma, LIMITES.plataforma).toLowerCase();
+  const c = COLAR_GERAIS[chave] || COLAR_GERAIS_OUTRA;
+  const passos = [
+    { heading: 'Para que servem', texto: 'As instruções gerais dizem à ferramenta de IA quem é e como quer ser ajudado ou ajudada. Valem para todas as conversas. Colam-se uma só vez.' },
+    { heading: 'Passo 1. Abrir a ferramenta', texto: c.abrir },
+    { heading: 'Passo 2. Chegar às instruções', texto: c.chegar },
+    { heading: 'Passo 3. Colar o texto', texto: 'Copie o texto abaixo, cole-o na caixa e guarde:', copiar: 'prompt_completo' },
+    { heading: 'Passo 4. Ver se resultou', texto: 'Abra uma conversa nova e escreva: "O que sabes sobre mim e como me deves responder?" A resposta deve dizer, por outras palavras, o que está no texto. Se não disser, volte a colar o texto e confirme que o guardou.' },
+    { heading: 'Para mudar mais tarde', texto: 'Volte à mesma caixa, mude o que quiser e guarde. As conversas novas passam a seguir o texto novo.' },
+  ];
+  if (chave === 'gpt' && texto.length > LIMITE_GPT_GRATUITO) {
+    passos.push({ heading: 'Nota sobre o tamanho', texto: 'O texto tem ' + texto.length + ' caracteres e o ChatGPT gratuito aceita ' + LIMITE_GPT_GRATUITO + '. Se não couber, retire uma das partes menos importantes.' });
+  }
+  if (c.nota) passos.push({ heading: 'Nota sobre a conta', texto: c.nota });
+  passos.push({ heading: 'Nota sobre as tarefas que se repetem', texto: 'Para um trabalho que se repete, crie um assistente só para essa tarefa, em criar.proteinaludica.com. Tem instruções próprias, que se colam num projecto e não nas definições da conta.' });
+  return { titulo: 'Guia das instruções gerais' + (c.nome ? ': ' + c.nome : ''), passos };
+}
 
 // ─────────── FICHEIRO DE EXEMPLOS (assistentes antigos) ───────────
 // Até às perguntas novas, o guia entregava os exemplos num ficheiro à parte
@@ -256,11 +314,8 @@ function desenharTexto(page, texto, x, y, font, size, color, tracking) {
   }
 }
 
-async function gerarPdf({ plataforma, nome_assistente, missao, prompt_completo }) {
-  const base = escolherGuia(plataforma);
-  const guia = temExemplos(prompt_completo) ? guiaComExemplos(base, plataforma) : base;
-  const valores = { nome_assistente, missao, prompt_completo };
-
+async function gerarPdf({ tipo, plataforma, nome_assistente, missao, prompt_completo }) {
+  const geral = tipo === 'geral';
   const pdf = await PDFDocument.create();
   const fontDisplay = await pdf.embedFont(StandardFonts.HelveticaBold);
   const fontDisplayItalic = await pdf.embedFont(StandardFonts.HelveticaOblique);
@@ -268,6 +323,19 @@ async function gerarPdf({ plataforma, nome_assistente, missao, prompt_completo }
   const fontRegular = await pdf.embedFont(StandardFonts.Helvetica);
   const fontBold = await pdf.embedFont(StandardFonts.HelveticaBold);
   const fontMono = await pdf.embedFont(StandardFonts.Courier);
+
+  // As fontes padrão não têm emojis nem alguns sinais, e a pdf-lib pára quando
+  // os encontra. Saem do PDF; o texto para copiar no ecrã mantém-nos.
+  const conhecidos = new Set(fontRegular.getCharacterSet());
+  const limpar = (t) => Array.from(String(t || '').replace(/\t/g, ' '))
+    .filter((ch) => ch === '\n' || conhecidos.has(ch.codePointAt(0))).join('');
+  nome_assistente = limpar(nome_assistente);
+  missao = limpar(missao);
+  prompt_completo = limpar(prompt_completo);
+
+  const base = geral ? guiaGeral(plataforma, prompt_completo) : escolherGuia(plataforma);
+  const guia = !geral && temExemplos(prompt_completo) ? guiaComExemplos(base, plataforma) : base;
+  const valores = { nome_assistente, missao, prompt_completo };
 
   // ── Cabeçalho: dimensões calculadas uma vez (é igual em todas as páginas) ──
   const HEAD_PAD_TOP = 24;
@@ -282,7 +350,7 @@ async function gerarPdf({ plataforma, nome_assistente, missao, prompt_completo }
 
   const tituloLinhas = quebrarLinhas(guia.titulo, fontDisplay, TITULO_SIZE, CONTENT_WIDTH);
   const assistenteLinhas = quebrarLinhas(
-    'Assistente: ' + (nome_assistente || '—'),
+    geral ? 'Valem para todas as conversas' : 'Assistente: ' + (nome_assistente || '—'),
     fontDisplayItalic,
     ASSISTENTE_SIZE,
     CONTENT_WIDTH
@@ -304,7 +372,9 @@ async function gerarPdf({ plataforma, nome_assistente, missao, prompt_completo }
   const GAP_RODAPE = 4;
   const NOTA_RODAPE_SIZE = 7.5;
   const NOTA_RODAPE_LH = 10;
-  const notaRodapeTexto = 'Gerado automaticamente a partir do assistente digital IA criado em criar.proteinaludica.com';
+  const notaRodapeTexto = geral
+    ? 'Gerado automaticamente a partir das respostas dadas em criar.proteinaludica.com'
+    : 'Gerado automaticamente a partir do assistente digital IA criado em criar.proteinaludica.com';
   const notaRodapeLinhas = quebrarLinhas(notaRodapeTexto, fontRegular, NOTA_RODAPE_SIZE, CONTENT_WIDTH);
   const FOOTER_HEIGHT =
     FOOT_PAD_TOP + LINHA_MARCA_H + GAP_RODAPE + notaRodapeLinhas.length * NOTA_RODAPE_LH + FOOT_PAD_BOTTOM;
@@ -554,22 +624,69 @@ function acessoConfirmado(req) {
   return payload;
 }
 
-// Kit sem pagamento: conta um pedido por IP e por dia na tabela de limites do
+// Kit sem pagamento: conta um pedido por IP, por dia e por tipo de guia na tabela de limites do
 // assistir-campo. Devolve 'ok', 'excedido' ou 'indisponivel' (falha fechado:
 // sem Supabase ou sem segredo do IP não se entrega nada).
-async function kitDentroDoLimite(req) {
+async function kitDentroDoLimite(req, geral) {
   const cfg = configSupabase();
   if (!cfg) return 'indisponivel';
   try {
     const janela = janelaHoje();
     const chave = 'kit:' + resumirIp(obterIp(req), janela);
-    const contagem = await incrementarContagem(cfg, chave, '__pdf__', janela);
+    const contagem = await incrementarContagem(cfg, chave, geral ? '__pdf_geral__' : '__pdf__', janela);
     if (typeof contagem !== 'number') return 'indisponivel';
     return contagem > LIMITE_KIT_POR_IP ? 'excedido' : 'ok';
   } catch (err) {
     console.error('Limite do Kit indisponível:', err && err.message);
     return 'indisponivel';
   }
+}
+
+const EMAILS = {
+  tarefa: {
+    subject: 'O guia de instalação do assistente digital IA · Proteína Lúdica',
+    text: 'Obrigado pela confiança.\n\nEm anexo segue o guia de instalação do assistente digital IA, com os passos a seguir na ferramenta escolhida.\n\nO guia foi preparado para ser seguido do princípio ao fim, sem conhecimentos de informática. Basta abrir o PDF e avançar passo a passo.\n\nPara qualquer dúvida, basta responder a esta mensagem ou escrever para info@proteinaludica.com.\n\nProteína Lúdica, Lda.',
+  },
+  geral: {
+    subject: 'O guia das instruções gerais · Proteína Lúdica',
+    text: 'Obrigado pela confiança.\n\nEm anexo segue o guia das instruções gerais, com o texto para copiar e os passos para o colar nas definições da conta.\n\nO guia foi preparado para ser seguido do princípio ao fim, sem conhecimentos de informática. Basta abrir o PDF e avançar passo a passo.\n\nPara qualquer dúvida, basta responder a esta mensagem ou escrever para info@proteinaludica.com.\n\nProteína Lúdica, Lda.',
+  },
+};
+
+function nomeDeFicheiro(plataforma) {
+  return (plataforma || 'assistente').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+}
+
+// Devolve 'ok', 'sem_chave' ou 'recusado'.
+async function enviarEmail(email, mensagem, nomeFicheiro, pdfBase64) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('RESEND_API_KEY em falta.');
+    return 'sem_chave';
+  }
+  const resp = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + apiKey,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: process.env.PDF_FROM || 'Proteína Lúdica <onboarding@resend.dev>',
+      to: [email],
+      subject: mensagem.subject,
+      text: mensagem.text,
+      attachments: [{ filename: nomeFicheiro, content: pdfBase64 }],
+    }),
+  });
+  if (resp.ok) return 'ok';
+  console.error('Erro Resend:', resp.status, await resp.text());
+  return 'recusado';
+}
+
+function falhaDeEmail(res, motivo) {
+  return motivo === 'sem_chave'
+    ? res.status(500).json({ ok: false, error: 'Serviço de email não configurado.' })
+    : res.status(502).json({ ok: false, error: 'Não foi possível enviar o guia agora.' });
 }
 
 module.exports = async (req, res) => {
@@ -585,11 +702,13 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: 'Corpo do pedido inválido.' });
   }
 
+  const geral = body.tipo === 'geral';
+
   if (!acessoConfirmado(req)) {
     if (!(KIT_PAGAMENTO_ADIADO && body.patamar === 'kit')) {
       return res.status(401).json({ ok: false, erro: 'sessao_expirada', error: 'Acesso não confirmado.' });
     }
-    const limite = await kitDentroDoLimite(req);
+    const limite = await kitDentroDoLimite(req, geral);
     if (limite === 'excedido') {
       return res.status(429).json({ ok: false, error: 'Limite diário de guias atingido.' });
     }
@@ -606,15 +725,24 @@ module.exports = async (req, res) => {
     const prompt_completo = cortar(body.prompt_completo, LIMITES.prompt_completo);
     const email = cortar(body.email, LIMITES.email);
 
-    if (!nome_assistente || !prompt_completo) {
-      return res.status(400).json({ ok: false, error: 'Indique pelo menos o nome do assistente e as instruções completas.' });
+    if ((!geral && !nome_assistente) || !prompt_completo) {
+      return res.status(400).json({ ok: false, error: geral ? 'Responda a pelo menos uma pergunta.' : 'Indique pelo menos o nome do assistente e as instruções completas.' });
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return res.status(400).json({ ok: false, error: 'O email não parece válido.' });
     }
 
-    const pdfBytes = await gerarPdf({ plataforma, nome_assistente, missao, prompt_completo });
+    const pdfBytes = await gerarPdf({ tipo: geral ? 'geral' : 'tarefa', plataforma, nome_assistente, missao, prompt_completo });
     const pdfBase64 = Buffer.from(pdfBytes).toString('base64');
+
+    // As instruções gerais descrevem a pessoa: não se guardam. O PDF volta na
+    // resposta, para descarregar já, e não há ligação de retoma.
+    if (geral) {
+      const nomeFicheiro = 'guia-instrucoes-gerais-' + nomeDeFicheiro(plataforma) + '.pdf';
+      const enviado = await enviarEmail(email, EMAILS.geral, nomeFicheiro, pdfBase64);
+      if (enviado !== 'ok') return falhaDeEmail(res, enviado);
+      return res.status(200).json({ ok: true, pdf: pdfBase64, nomeFicheiro });
+    }
 
     // ─── GERAR JWT PARA DOWNLOAD (30 dias, assinado por _lib/pro-comum) ───
     const jwtData = emitirJWTdocumento({
@@ -658,40 +786,9 @@ module.exports = async (req, res) => {
       }
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    if (!apiKey) {
-      console.error('RESEND_API_KEY em falta.');
-      return res.status(500).json({ ok: false, error: 'Serviço de email não configurado.' });
-    }
-
-    const from = process.env.PDF_FROM || 'Proteína Lúdica <onboarding@resend.dev>';
-    const nomeFicheiro = 'guia-instalacao-' + (plataforma || 'assistente').toLowerCase() + '.pdf';
-
-    const resp = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'Bearer ' + apiKey,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: from,
-        to: [email],
-        subject: 'O guia de instalação do assistente digital IA · Proteína Lúdica',
-        text: 'Obrigado pela confiança.\n\nEm anexo segue o guia de instalação do assistente digital IA, com os passos a seguir na ferramenta escolhida.\n\nO guia foi preparado para ser seguido do princípio ao fim, sem conhecimentos de informática. Basta abrir o PDF e avançar passo a passo.\n\nPara qualquer dúvida, basta responder a esta mensagem ou escrever para info@proteinaludica.com.\n\nProteína Lúdica, Lda.',
-        attachments: [
-          {
-            filename: nomeFicheiro,
-            content: pdfBase64,
-          },
-        ],
-      }),
-    });
-
-    if (!resp.ok) {
-      const detalhe = await resp.text();
-      console.error('Erro Resend:', resp.status, detalhe);
-      return res.status(502).json({ ok: false, error: 'Não foi possível enviar o guia agora.' });
-    }
+    const nomeFicheiro = 'guia-instalacao-' + nomeDeFicheiro(plataforma) + '.pdf';
+    const enviado = await enviarEmail(email, EMAILS.tarefa, nomeFicheiro, pdfBase64);
+    if (enviado !== 'ok') return falhaDeEmail(res, enviado);
 
     return res.status(200).json({
       ok: true,
@@ -709,3 +806,4 @@ module.exports.gerarPdf = gerarPdf;
 module.exports.temExemplos = temExemplos;
 module.exports.guiaComExemplos = guiaComExemplos;
 module.exports.escolherGuia = escolherGuia;
+module.exports.guiaGeral = guiaGeral;

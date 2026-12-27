@@ -956,7 +956,6 @@
   .output-tarefa { margin: 2rem auto 0; max-width: 640px; padding: 1.5rem; background: var(--accent-light); border: 1px solid var(--accent); border-radius: 10px; text-align: center; }
   .output-tarefa-titulo { font-size: 1.4844rem; font-weight: 500; margin: 0 0 0.4rem; }
   .output-tarefa-texto { font-size: 1.0391rem; line-height: 1.5; margin: 0 auto 1rem; }
-  .modo-geral .output-guia,
   .modo-geral .output-medida { display: none; }
   .estreito { max-width: 760px; }
   .estreito .screen-title { text-wrap: balance; }
@@ -1299,8 +1298,9 @@
     <!-- O guia de instalação oferece-se aqui, onde a pessoa acabou de receber
          as instruções. O ecrã "Como continuar?" deixa de estar no caminho. -->
     <div class="output-guia">
-      <h2 class="output-guia-titulo">Precisa de ajuda para instalar?</h2>
-      <p class="output-guia-texto">Receba por email o guia de instalação passo a passo, em PDF, feito para a ferramenta escolhida.</p>
+      <h2 class="output-guia-titulo">Quer receber os passos por email?</h2>
+      <p class="output-guia-texto so-geral">Receba por email o guia das instruções gerais, em PDF. Traz o seu texto e os passos para o colar nas definições da conta.</p>
+      <p class="output-guia-texto so-tarefa">Receba por email o guia de instalação deste assistente, em PDF. Traz o seu texto e os passos para o colar num projecto.</p>
       <button type="button" class="btn-accent" onclick="abrirKit()">Receber o guia · grátis</button>
     </div>
     <p class="tier-medida output-medida">Precisa de um assistente feito por nós? <a href="#" onclick="abrirMedida(); return false;">Pedir contacto</a></p>
@@ -1353,12 +1353,13 @@
 
         <div class="paywall-preview">
           <div class="pdf-mockup">
-            <div class="pdf-cover-tag">Kit de assistente digital IA</div>
+            <div class="pdf-cover-tag so-tarefa">Kit de assistente digital IA</div>
+            <div class="pdf-cover-tag so-geral">Instruções gerais</div>
             <div class="pdf-cover-title" id="checkoutPreviewTitle">Kit completo</div>
             <div class="pdf-cover-sub">Configurado para <span id="platformName">ferramenta escolhida</span></div>
 
             <div class="pdf-blur-section">
-              <div class="pdf-section-head">Guia de instalação</div>
+              <div class="pdf-section-head">Passo a passo</div>
               <div class="pdf-blur-lines">
                 <div class="pdf-blur-line"></div>
                 <div class="pdf-blur-line med"></div>
@@ -1480,13 +1481,14 @@
     <div class="success-check"></div>
     <h1 class="success-title" id="successTitle">Pagamento <em>confirmado.</em></h1>
     <p class="success-text">
-      O guia de instalação foi enviado para <span class="success-email" id="successEmail">o email indicado</span>.<br>
+      <span class="so-geral">O guia das instruções gerais</span><span class="so-tarefa">O guia de instalação</span> foi enviado para <span class="success-email" id="successEmail">o email indicado</span>.<br>
       Também pode ser descarregado já:
     </p>
 
     <div class="success-actions">
       <button class="btn-primary" id="btnDescarregaPdf" disabled>A preparar o PDF…</button>
-      <button class="btn-ghost" onclick="novoAssistente()">Criar outro assistente</button>
+      <button class="btn-ghost so-tarefa" onclick="novoAssistente()">Criar outro assistente</button>
+      <button class="btn-ghost so-geral" onclick="irParaTarefa()">Criar um assistente para uma tarefa</button>
     </div>
 
     <!-- Escondido por defeito; mostrado quando a resposta de gerar-pdf-instalacao traz retomaUrl. -->
@@ -1509,7 +1511,7 @@
     <div class="bob-onde" id="bobOnde" aria-live="polite"></div>
     <p id="bobFala" aria-live="polite"></p>
     <!-- Bob Pro: a pessoa escreve ao Bob e ele propõe a resposta da caixa.
-         Escrito por bobProDesenhar(). Some nas instruções gerais e nos exemplos. -->
+         Escrito por bobProDesenhar(). Some só na pergunta do exemplo. -->
     <div class="bob-pro" id="bobPro" hidden>
       <button type="button" class="bob-pro-titulo" id="bobProAbrir" aria-expanded="false" aria-controls="bobProCorpo">Responder com a ajuda do Bob <span class="bob-pro-selo">Pro</span><span class="bob-pro-seta" aria-hidden="true">›</span></button>
       <div class="bob-pro-corpo" id="bobProCorpo" hidden>
@@ -1580,10 +1582,6 @@
     if (n === 3) gerarOutput();
     if (n === 2 && !aReporHistorico) irParaPorResponder();
     if (n === 1) atualizarAvisos();
-    if (n === 5) {
-      const urlExistente = sessionStorage.getItem('pl_downloadUrl');
-      if (urlExistente) activarBotaoDescarrega();
-    }
     mostrarEcra(n);
     if (n === 2) return;
     if (n !== 4) state.voltarPara = null;
@@ -1718,7 +1716,17 @@
       price: '49€',
       includes: [
         'Tudo do Kit completo',
-        'Ajuda do Bob para responder com IA: até 3 propostas por caixa, por dia'
+        'Ajuda do Bob para responder com IA, nas instruções gerais e nos assistentes para uma tarefa: até 3 propostas por caixa, por dia'
+      ]
+    },
+    // O mesmo patamar grátis, no caminho das instruções gerais.
+    kitGeral: {
+      title: 'Guia das instruções gerais<br><em>grátis</em>',
+      previewTitle: 'Guia das instruções gerais',
+      price: '0€',
+      includes: [
+        'O texto das instruções gerais',
+        'Os passos para o colar nas definições da conta, em PDF, para {plataforma}'
       ]
     },
     medida: {
@@ -1750,7 +1758,8 @@
       return;
     }
 
-    const t = TIERS[tier];
+    const geral = modo === 'geral';
+    const t = TIERS[tier === 'kit' && geral ? 'kitGeral' : tier];
     document.getElementById('checkoutTitle').innerHTML = t.title;
     document.getElementById('checkoutPreviewTitle').textContent = t.previewTitle;
     // O Pro vende a ajuda do Bob para responder com IA; o Kit vende o guia em PDF.
@@ -1763,8 +1772,10 @@
       ? '↑ Exemplo · o Bob propõe a resposta a partir do que lhe escrever'
       : '↑ Preview · PDF completo após confirmação';
     document.getElementById('paywallNote').textContent = ehPro
-      ? 'Depois do pagamento, as perguntas voltam a abrir com a ajuda do Bob activa. O guia de instalação segue por email no fim.'
-      : 'O PDF com o passo-a-passo de instalação é enviado por email após a confirmação.';
+      ? 'Depois do pagamento, as perguntas voltam a abrir com a ajuda do Bob activa. No fim, pode receber o guia em PDF por email.'
+      : geral
+        ? 'O PDF segue por email. O texto não fica na base de dados da Proteína Lúdica.'
+        : 'O PDF com o passo-a-passo de instalação é enviado por email após a confirmação.';
     document.getElementById('checkoutIncludes').innerHTML =
       t.includes.map(i => '<li>' + i.replace('{plataforma}', nomePlataforma()) + '</li>').join('');
     configurarBotoesPagamento(tier, t);
@@ -1795,7 +1806,7 @@
     // Acesso já pago e confirmado pelo servidor: não se cobra outra vez, entrega-se.
     if (state.acesso === 'pro') {
       btnCard.disabled = false;
-      btnCard.innerHTML = '<span class="pay-icon">✓</span>Receber o guia de instalação';
+      btnCard.innerHTML = '<span class="pay-icon">✓</span>Receber o guia';
       btnMbway.disabled = true;
       btnMbway.hidden = true;
       btnCard.onclick = function () { entregarGuia(btnCard); };
@@ -1820,7 +1831,7 @@
     btnMbway.disabled = true;
     btnMbway.hidden = true;
     btnCard.disabled = false;
-    btnCard.innerHTML = '<span class="pay-icon">✓</span>Receber o guia de instalação';
+    btnCard.innerHTML = '<span class="pay-icon">✓</span>Receber o guia';
     btnCard.onclick = function () { entregarKit(btnCard); };
     mostrarAvisoPagamento(aviso, '');
   }
@@ -2085,10 +2096,10 @@
     return id;
   }
 
-  // Monta campos[] com as outras respostas desta tarefa. O servidor corta o
+  // Monta campos[] com as outras respostas do mesmo caminho. O servidor corta o
   // contexto pelo fim: os exemplos, que podem ser longos, vão em último.
   function collectCampos(excluir) {
-    return PERGUNTAS.tarefa
+    return lista()
       .filter(p => p.campo !== excluir && valorDe(p.campo) !== '')
       .sort((a, b) => (a.campo === 'f-exemplos') - (b.campo === 'f-exemplos'))
       .map(p => ({ rotulo: p.cab, valor: valorDe(p.campo) }));
@@ -2348,6 +2359,7 @@
     if (!email) return;
     if (!aceitouTermos()) return;
     if (btn) btn.disabled = true;
+    document.getElementById('successTitle').innerHTML = 'Guia <em>enviado.</em>';
     document.getElementById('successEmail').textContent = email;
     enviarGuiaInstalacao(email);
     goTo(5);
@@ -2392,18 +2404,20 @@
   // conteúdo real do profissional, para a plataforma escolhida no Ecrã 1.
   function enviarGuiaInstalacao(email, patamar) {
     if (!email || email === 'o email indicado') return;
-    const timeoutErro = setTimeout(() => {
-      if (!sessionStorage.getItem('pl_downloadUrl')) estadoErroDescarrega();
-    }, 30000);
+    prepararDescarrega();
+    const geral = modo === 'geral';
+    const timeoutErro = setTimeout(estadoErroDescarrega, 30000);
     const headers = { 'Content-Type': 'application/json' };
     if (state.token) headers['Authorization'] = 'Bearer ' + state.token;
     fetch('/api/gerar-pdf-instalacao', {
       method: 'POST',
       headers: headers,
       body: JSON.stringify({
+        // Dois guias: o das instruções gerais e o do assistente.
+        tipo: modo,
         plataforma: state.platform,
-        nome_assistente: valorDe('f-nome') || 'Assistente digital IA',
-        missao: valorDe('f-tarefa'),
+        nome_assistente: geral ? '' : valorDe('f-nome') || 'Assistente digital IA',
+        missao: geral ? '' : valorDe('f-tarefa'),
         // O exemplo colado pela pessoa não segue para a base de dados.
         prompt_completo: textoFinal(true),
         email: email,
@@ -2412,9 +2426,10 @@
     }).then(r => r.json())
       .then(resposta => {
         clearTimeout(timeoutErro);
-        if (resposta.ok && resposta.downloadUrl) {
-          sessionStorage.setItem('pl_downloadUrl', resposta.downloadUrl);
-          activarBotaoDescarrega();
+        if (resposta.ok && resposta.pdf) {
+          activarBotaoDescarrega('data:application/pdf;base64,' + resposta.pdf, resposta.nomeFicheiro);
+        } else if (resposta.ok && resposta.downloadUrl) {
+          activarBotaoDescarrega(resposta.downloadUrl);
         } else {
           estadoErroDescarrega();
         }
@@ -2427,14 +2442,30 @@
       });
   }
 
-  function activarBotaoDescarrega() {
+  // O ecrã de sucesso serve os dois guias: antes de cada pedido volta ao início.
+  function prepararDescarrega() {
+    const btn = document.getElementById('btnDescarregaPdf');
+    btn.disabled = true;
+    btn.onclick = null;
+    btn.textContent = 'A preparar o PDF…';
+    document.getElementById('successRetoma').style.display = 'none';
+    document.getElementById('retomaLink').textContent = '';
+  }
+
+  // Sem nome, o endereço é uma ligação do servidor. Com nome, é o próprio PDF.
+  function activarBotaoDescarrega(url, nome) {
     const btn = document.getElementById('btnDescarregaPdf');
     if (!btn) return;
     btn.disabled = false;
     btn.textContent = '↓ Descarregar PDF';
     btn.onclick = () => {
-      const url = sessionStorage.getItem('pl_downloadUrl');
-      if (url) window.location.href = url;
+      if (!nome) { window.location.href = url; return; }
+      const a = criarElemento('a');
+      a.href = url;
+      a.download = nome;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
     };
   }
 
@@ -2471,7 +2502,7 @@
   // NÃO apaga pl_sessao nem pl_proToken — a sessão e o acesso pago são da
   // pessoa, não do assistente que está a ser criado.
   function limparSessaoDoAssistente() {
-    ['pl_downloadUrl', 'pl_freeUsed', 'pl_retomaDados'].forEach(chave => {
+    ['pl_freeUsed', 'pl_retomaDados'].forEach(chave => {
       try { sessionStorage.removeItem(chave); } catch (e) {}
     });
   }
@@ -2512,12 +2543,7 @@
       .forEach(id => { document.getElementById(id).value = ''; });
     ['f-terms', 'f-livre-resolucao'].forEach(id => { document.getElementById(id).checked = false; });
     document.getElementById('successTitle').innerHTML = 'Pagamento <em>confirmado.</em>';
-    const btnPdf = document.getElementById('btnDescarregaPdf');
-    btnPdf.disabled = true;
-    btnPdf.onclick = null;
-    btnPdf.textContent = 'A preparar o PDF…';
-    document.getElementById('successRetoma').style.display = 'none';
-    document.getElementById('retomaLink').textContent = '';
+    prepararDescarrega();
     document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
     showPaywallStep('paywallTiers');
   }
@@ -2638,9 +2664,9 @@
   function modoDoEndereco() {
     try {
       const params = new URLSearchParams(window.location.search);
-      // Quem tem acesso Pro (pagamento ou encomenda) vem criar um assistente.
-      if (params.get('tipo') === 'tarefa' || params.get('acesso')) return 'tarefa';
-      return sessionStorage.getItem('pl_proToken') ? 'tarefa' : null;
+      // Quem traz o acesso de uma encomenda vem criar um assistente.
+      // Quem paga a meio volta ao caminho em que estava, guardado no rascunho.
+      return params.get('tipo') === 'tarefa' || params.get('acesso') ? 'tarefa' : null;
     } catch (e) { return null; }
   }
 
@@ -2800,7 +2826,7 @@
   function aplicarModo(novo) {
     modo = novo === 'tarefa' ? 'tarefa' : 'geral';
     const geral = modo === 'geral';
-    ['screen-1', 'screen-2', 'screen-3'].forEach(id => document.getElementById(id).classList.toggle('modo-geral', geral));
+    ['screen-1', 'screen-2', 'screen-3', 'screen-4', 'screen-5'].forEach(id => document.getElementById(id).classList.toggle('modo-geral', geral));
     document.getElementById('bobPapel').textContent = geral ? 'ajuda a preencher as instruções' : 'ajuda a montar o assistente';
     atualizarAvisos();
   }
@@ -3003,10 +3029,9 @@
     return bobPro.porCampo[p.campo];
   }
 
-  // A pergunta à vista, se o Bob Pro puder ajudar nela. Nas instruções gerais
-  // não há Bob Pro: a IA dele escreve sobre "o assistente".
+  // A pergunta à vista, se o Bob Pro puder ajudar nela (só não ajuda no exemplo).
   function bobProPergunta() {
-    const p = state.current === 2 && modo === 'tarefa' ? perguntaAVista() : null;
+    const p = state.current === 2 ? perguntaAVista() : null;
     return p && p.ia ? p : null;
   }
 
@@ -3069,7 +3094,8 @@
       campos: collectCampos(p.campo),
       sessao: getSessao(),
       pedido: dados.pedido,
-      anterior: outra ? dados.proposta : ''
+      anterior: outra ? dados.proposta : '',
+      actual: valorDe(p.campo)
     };
 
     try {
@@ -3154,7 +3180,9 @@
     ferramenta: 'O texto está feito. Falta saber onde o vai colar.',
     regresso: 'Bom regresso. Aqui está o que ficou escrito. Altere o que quiser antes de seguir.',
     patamar: 'Falta só escolher como continuar. As instruções grátis ficam sempre disponíveis, sem pressa nenhuma.',
-    confirmacao: 'Obrigado pela confiança. O guia de instalação explica tudo, passo a passo. Bom trabalho com o novo assistente.'
+    pedirGuia: 'Escreva o seu email e aceite os termos. O guia segue logo e também o pode descarregar aqui.',
+    confirmacao: 'Obrigado pela confiança. O guia de instalação explica tudo, passo a passo. Bom trabalho com o novo assistente.',
+    confirmacaoGeral: 'Obrigado pela confiança. O guia explica tudo, passo a passo. Depois de colar o texto, a ferramenta passa a responder à sua maneira.'
   };
   const bob = { regressou: false, viuRegresso: false, recolhidoPorMim: false, ultimaFala: '' };
   try { bob.recolhidoPorMim = sessionStorage.getItem('pl_bob_recolhido') === '1'; } catch (e) {}
@@ -3172,8 +3200,8 @@
     const ecra = state.current || 1;
     if (ecra === 1) return { fala: BOB[modo].ecra1 };
     if (ecra === 3) return { fala: aEscolherFerramenta() ? BOB.ferramenta : BOB[modo].final };
-    if (ecra === 4) return { fala: BOB.patamar };
-    if (ecra === 5) return { fala: BOB.confirmacao };
+    if (ecra === 4) return { fala: state.patamar === 'kit' ? BOB.pedirGuia : BOB.patamar };
+    if (ecra === 5) return { fala: modo === 'geral' ? BOB.confirmacaoGeral : BOB.confirmacao };
     // Quem volta com texto guardado ouve primeiro a fala de regresso.
     if (bob.regressou && !bob.viuRegresso) return { fala: BOB.regresso };
     const p = perguntaAVista();

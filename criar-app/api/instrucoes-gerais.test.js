@@ -68,3 +68,25 @@ test('um rascunho antigo passa para as perguntas novas sem perder texto', () => 
   const geral = P.converterRascunho({ v: 1, modo: 'geral', campos: { 'f-contexto': 'Tenho um café.' } });
   assert.strictEqual(geral.campos['f-contexto'], 'Tenho um café.');
 });
+
+test('o Bob Pro ajuda em todas as perguntas, menos na do exemplo', () => {
+  assert.deepStrictEqual(TODAS.filter((p) => !p.ia).map((p) => p.campo), ['f-exemplos']);
+  P.geral.forEach((p) => assert.strictEqual(p.ia[0], 'G', p.campo));
+  P.tarefa.filter((p) => p.ia).forEach((p) => assert.match(p.ia[0], /^[ABCD]$/, p.campo));
+});
+
+// O Bob mantém o que já está na caixa: as frases das opções têm de passar no
+// validador e caber no tecto de palavras, uma opção por grupo de escolha única.
+test('as frases das opções gerais passam na validação do Bob Pro', () => {
+  const { validar } = require('./validador-campo.js');
+  for (const p of P.geral) {
+    for (const o of opcoesDe(p)) {
+      const r = validar(o[1], { maxPalavras: p.ia[1], profissao: 'profissional', gerais: true });
+      assert.ok(r.valido, p.campo + ': ' + o[1] + ' ' + JSON.stringify(r.erros));
+    }
+    const maximo = p.grupos.flatMap((g) => (g[1] ? g[2].map((o) => o[1])
+      : [g[2].map((o) => o[1]).sort((a, b) => b.split(' ').length - a.split(' ').length)[0]])).join(' ');
+    const palavras = validar(maximo, { maxPalavras: 999, gerais: true }).palavras;
+    assert.ok(palavras <= p.ia[1], p.campo + ': ' + palavras + ' > ' + p.ia[1]);
+  }
+});
