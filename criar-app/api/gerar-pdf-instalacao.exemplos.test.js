@@ -1,8 +1,8 @@
 // Testes do passo "ficheiro de exemplos" no guia de instalação — sem rede.
 // Correr: node --test criar-app/api/gerar-pdf-instalacao.exemplos.test.js
 //
-// Quando o wizard tira os exemplos das instruções (secção 00), as instruções
-// terminam com uma frase fixa. O guia deve então mostrar um passo extra a
+// Os assistentes criados antes das perguntas novas entregavam os exemplos num
+// ficheiro à parte, e as instruções deles terminam com uma frase fixa. O guia deve então mostrar um passo extra a
 // explicar como carregar exemplos.txt, logo a seguir ao passo das instruções.
 
 'use strict';
@@ -11,14 +11,12 @@ process.env.JWT_SECRET = 'segredo-de-teste-32-caracteres!!';
 
 const test = require('node:test');
 const assert = require('node:assert');
-const fs = require('fs');
-const path = require('path');
 
 const { temExemplos, guiaComExemplos, escolherGuia, gerarPdf } = require('./gerar-pdf-instalacao.js');
 
-// A frase tem de ser a mesma que o wizard escreve nas instruções.
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const FRASE = html.match(/const TEXTO_REFERENCIA_EXEMPLOS = '([^']+)'/)[1];
+// Frase que o guia escrevia até às perguntas novas. Os assistentes gravados
+// nessa altura ainda a trazem, e o PDF deles pode ser descarregado de novo.
+const FRASE = 'O ficheiro de exemplos, carregado no conhecimento do assistente';
 const COM = '## 01. Nome e propósito\nChama-se X.\n\n## 02. Exemplos\n' + FRASE;
 const SEM = '## 01. Nome e propósito\nChama-se X.';
 

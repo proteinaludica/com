@@ -57,9 +57,13 @@ const RE_FORMA_DE_TRATAMENTO = /\bpor\s+(senhor|senhora)(\s+ou\s+(senhor|senhora
 // Regex: inicio de texto ou depois de pontuacao final, seguido de "pode/consegue".
 const RE_PODE_SEM_SUJEITO = /(^|[.;:!?]\s+)(pode|podera|poderá|consegue|deve|devera|deverá)\b/i;
 
-function verificarSegundaPessoa(texto) {
+// Nas instruções gerais, "trata-me por tu" diz à ferramenta como tratar a
+// pessoa. O resto da segunda pessoa continua proibido.
+const RE_TRATAR_POR_TU = /(?<![\p{L}\p{N}])por\s+tu(?![\p{L}\p{N}])/giu;
+
+function verificarSegundaPessoa(texto, gerais) {
   const erros = [];
-  const t = texto.toLowerCase();
+  const t = (gerais ? texto.replace(RE_TRATAR_POR_TU, ' ') : texto).toLowerCase();
 
   for (const p of PRONOMES_2P) {
     if (rePalavra(p).test(t)) {
@@ -214,12 +218,12 @@ function eProfissaoSaude(profissao) {
   return RAIZES_SAUDE.some((r) => p.includes(r));
 }
 
-function verificarClinico(texto, profissao) {
+function verificarClinico(texto, profissao, textoDaPessoa) {
   if (eProfissaoSaude(profissao)) return [];
   const erros = [];
   const t = texto.toLowerCase();
   for (const termo of TERMOS_CLINICOS) {
-    if (rePalavra(termo).test(t)) {
+    if (rePalavra(termo).test(t) && !rePalavra(termo).test(textoDaPessoa || '')) {
       erros.push({ criterio: 7, codigo: 'TERMO_CLINICO', detalhe: termo });
     }
   }
@@ -277,6 +281,8 @@ function rePalavra(termo) {
  * @param {object} opts
  * @param {number} opts.maxPalavras limite de [DEC-06]
  * @param {string} opts.profissao   profissao indicada pelo utilizador
+ * @param {boolean} opts.gerais     instrucoes gerais: aceita "por tu"
+ * @param {string} opts.textoDaPessoa termos clinicos que ja vem daqui sao aceites
  * @returns {{ valido: boolean, erros: Array, palavras: number }}
  */
 function validar(texto, opts) {
@@ -291,10 +297,10 @@ function validar(texto, opts) {
 
   const t = texto.trim();
   const erros = [].concat(
-    verificarSegundaPessoa(t),
+    verificarSegundaPessoa(t, o.gerais),
     verificarFormato(t),
     verificarLimite(t, o.maxPalavras),
-    verificarClinico(t, o.profissao)
+    verificarClinico(t, o.profissao, o.textoDaPessoa)
   );
 
   return { valido: erros.length === 0, erros, palavras: contarPalavras(t) };
