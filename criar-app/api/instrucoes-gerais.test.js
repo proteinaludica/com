@@ -1,5 +1,5 @@
-// Instruções gerais: as cinco perguntas têm exemplo em todas as áreas, e os
-// exemplos cabem nos 1500 caracteres do ChatGPT gratuito.
+// Instruções gerais: cada opção muda o exemplo à vista, e o texto cabe nos
+// 1500 caracteres do ChatGPT gratuito.
 // Correr: node --test criar-app/api/instrucoes-gerais.test.js
 'use strict';
 
@@ -14,21 +14,9 @@ new Function('window', ler('exemplos.js'))(janela);
 const html = ler('index.html');
 const NUMS = JSON.parse(html.match(/const NUMS_GERAIS = (\[[^\]]+\])/)[1]);
 
-test('cada área tem exemplo para as cinco perguntas, dentro do limite', () => {
+test('o guia tem cinco perguntas e os exemplos do assistente continuam iguais', () => {
   assert.strictEqual(NUMS.length, 5);
-  for (const area of ['casa', 'saude', 'escritorio', 'comercio', 'outro']) {
-    const textos = NUMS.map((n) => janela.PL_EXEMPLOS.obter(area, n, true));
-    textos.forEach((t, i) => {
-      assert.ok(t, area + ' ' + NUMS[i]);
-      assert.ok(t.split(/\s+/).length <= 40, area + ' ' + NUMS[i]);
-    });
-    assert.ok(textos.join('\n\n').length < 1400, area);
-  }
-});
-
-test('os exemplos do assistente continuam iguais', () => {
   assert.match(janela.PL_EXEMPLOS.obter('escritorio', 1), /Assistente de Prazos/);
-  assert.strictEqual(janela.PL_EXEMPLOS.obter('escritorio', 1, true), null);
 });
 
 test('os passos finais dizem onde colar e não limitam o texto às conversas novas', () => {
@@ -57,4 +45,16 @@ test('com todas as opções escolhidas, o texto cabe no ChatGPT gratuito', () =>
 
 test('"Não sei" responde a todas as perguntas menos a primeira', () => {
   assert.deepStrictEqual(NUMS.map((n) => frasesDe(n, (o) => o.r).length > 0), [false, true, true, true, true]);
+});
+
+test('cada opção muda a resposta de exemplo da sua pergunta', () => {
+  const EFEITOS = new Function('return ' + html.match(/const EFEITOS = (\{[\s\S]*?\n  \});/)[1])();
+  for (const n of NUMS) {
+    assert.ok(EFEITOS[n].pedido);
+    const ver = (tem) => JSON.stringify(EFEITOS[n].resposta(tem));
+    const nada = ver(() => false);
+    GERAIS[n].grupos.forEach((g, a) => g.opcoes.forEach((o, b) => {
+      assert.notStrictEqual(ver((x, y) => x === a && y === b), nada, o.nome);
+    }));
+  }
 });

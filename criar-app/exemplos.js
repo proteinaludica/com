@@ -181,55 +181,15 @@
     }
   };
 
-  /* ────────────────────────────────────────────────────────────────
-     INSTRUÇÕES GERAIS — as cinco perguntas do modo geral
-     Os números são os das secções que emprestam a caixa (4, 5, 7, 12, 13).
-     Falam da ferramenta e de quem a usa, e não de um assistente. Cerca de
-     40 palavras por resposta, para caberem nos 1500 caracteres do ChatGPT.
-     ──────────────────────────────────────────────────────────────── */
-  var GERAIS = {
-    casa: {
-      4: "Estou na reforma e trato da casa. Quero ajuda para escrever mensagens, perceber cartas difíceis e organizar as compras da semana.",
-      5: "Trata-me por senhora. Usa um tom simpático. Escreve em português de Portugal, com palavras simples.",
-      7: "Dá respostas curtas. Começa pelo mais importante. Apresenta os passos numa lista numerada.",
-      12: "Nunca inventa datas nem preços. Nunca decide por mim. Nunca me pede senhas nem dados do banco.",
-      13: "Pergunta antes de responder, quando falta informação. Diz claramente quando não sabe."
-    },
-    saude: {
-      4: "Trabalho na recepção de um consultório. Quero ajuda para escrever avisos, responder a pedidos de marcação e organizar a semana.",
-      5: "Usa um tom simpático e calmo. Escreve em português de Portugal, com frases curtas. Explica as siglas.",
-      7: "Dá respostas curtas. Começa pelo mais importante. Apresenta os passos numa lista numerada.",
-      12: "Nunca inventa horários, preços nem contactos. Nunca dá conselhos de saúde. Nunca decide por mim.",
-      13: "Pergunta antes de responder, quando falta informação. Diz claramente quando não sabe."
-    },
-    escritorio: {
-      4: "Tenho um escritório de contabilidade com três pessoas. Quero ajuda para escrever emails a clientes e fazer listas de documentos em falta.",
-      5: "Usa um tom simpático e vai directo ao assunto. Escreve em português de Portugal. Explica cada sigla na primeira vez.",
-      7: "Dá respostas curtas. Começa pelo mais importante. Põe o que falta numa lista.",
-      12: "Nunca inventa factos, datas nem valores. Nunca interpreta a lei por mim. Nunca decide por mim.",
-      13: "Pergunta antes de responder, quando falta informação. Diz onde posso confirmar."
-    },
-    comercio: {
-      4: "Tenho um restaurante familiar. Quero ajuda para responder a reservas, escrever avisos aos clientes e preparar listas de compras.",
-      5: "Usa um tom simpático. Escreve em português de Portugal, com palavras simples.",
-      7: "Dá respostas curtas, prontas a enviar. Usa listas só quando ajudam.",
-      12: "Nunca inventa preços, horários nem pratos. Nunca promete descontos. Nunca decide por mim.",
-      13: "Pergunta antes de responder, quando falta informação. Diz claramente quando não sabe."
-    }
-  };
-
   /* Áreas que usam os exemplos de outra área.
      AREA_ALTERNATIVA — apagar a linha "outro" para "Outro" passar a usar
      os seus próprios exemplos, definidos no bloco acima. */
-  // A área "casa" só tem exemplos próprios nas instruções gerais.
   var AREA_ALTERNATIVA = {
-    casa: 'escritorio',
     outro: 'escritorio'
   };
 
   /* Rótulos apresentados no ecrã, para não andarem espalhados pelo HTML. */
   var AREA_ROTULOS = {
-    casa: 'Casa e vida pessoal',
     saude: 'Saúde',
     escritorio: 'Escritório e serviços',
     comercio: 'Comércio e restauração',
@@ -237,10 +197,8 @@
   };
 
   /* Devolve o exemplo de uma secção, ou null se ainda estiver por escrever. */
-  function obterExemplo(area, numeroDaSeccao, geral) {
-    var fonte = geral ? GERAIS : EXEMPLOS;
-    var propria = geral && GERAIS[area];
-    var bloco = propria || fonte[AREA_ALTERNATIVA[area] || area];
+  function obterExemplo(area, numeroDaSeccao) {
+    var bloco = EXEMPLOS[AREA_ALTERNATIVA[area] || area];
     if (!bloco) return null;
     var texto = bloco[numeroDaSeccao];
     if (!texto || texto === POR_ESCREVER) return null;
@@ -249,7 +207,6 @@
 
   global.PL_EXEMPLOS = {
     dados: EXEMPLOS,
-    gerais: GERAIS,
     rotulos: AREA_ROTULOS,
     porEscrever: POR_ESCREVER,
     obter: obterExemplo

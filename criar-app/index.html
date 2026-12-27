@@ -1260,26 +1260,87 @@
   #screen-2.modo-geral .so-tarefa,
   .fill-main > .oblig-tag[hidden] { display: none; }
   #screen-2.fase-perguntas .screen-sub.a-vista { display: block; margin-bottom: 1.25rem; font-size: 1.0391rem; }
-  .aviso-geral { margin: 1rem 0 0; padding: 0.8rem 1rem; border-radius: 8px; background: var(--amber-light); color: #5E3A05; font-size: 1.0391rem; line-height: 1.5; }
-  .aviso-geral[hidden] { display: none; }
   .conta-palavras { margin-left: auto; font-size: 1rem; color: var(--muted); }
   #screen-2:not(.modo-geral) .conta-palavras { display: none; }
-  /* Ajudas das instruções gerais: alvos grandes, um exemplo só para ler. */
+  /* Instruções gerais: abertura, exemplo que muda com cada toque e escolha
+     da ferramenta no fim. */
   .screen:not(.modo-geral) .so-geral,
   .modo-geral .opcoes:not(.so-geral),
+  .modo-geral .js-exemplo,
   #screen-1.modo-geral .so-tarefa { display: none; }
-  .so-geral[hidden] { display: none; }
-  .opcoes.so-geral { margin: 0.75rem 0 1rem; gap: 1rem; }
-  .so-geral .opcoes-grupo { gap: 8px; }
-  .so-geral .opcoes-rotulo { color: var(--ink); font-weight: 500; }
-  .so-geral .opcao { min-height: 44px; padding: 8px 16px; border-width: 1px; text-align: left; }
+  .conversa { background: #12261C; color: #F2F4EC; }
+  .fala-pede, .fala-ia { width: fit-content; max-width: 92%; padding: 0.7rem 1rem; border-radius: 18px; font-size: 1.1133rem; line-height: 1.45; }
+  .fala-pede { margin-left: auto; background: #C9E4A8; color: #12261C; border-bottom-right-radius: 5px; }
+  .fala-ia { margin-top: 0.6rem; background: var(--surface); color: var(--ink); border-bottom-left-radius: 5px; }
+  .fala-ia ol, .fala-ia ul { margin: 0; padding-left: 1.4rem; }
+  .abertura { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 2rem 3rem; align-items: center; padding: clamp(1.75rem, 4vw, 3.25rem); border-radius: 24px; }
+  .abertura h1 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+  .abertura-texto { margin: 1.1rem 0 0; font-size: 1.1875rem; line-height: 1.5; color: #DFE5D6; }
+  .btn-comecar { margin-top: 1.5rem; min-height: 54px; padding: 0.75rem 2rem; border: 0; border-radius: 999px; background: #C9E4A8; color: #12261C; font: inherit; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+  .btn-comecar:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .abertura-cinco { margin: 0.7rem 0 0; font-size: 1.0391rem; color: #D5DCCB; }
+  .abertura h2 { margin: 1.3rem 0 0; font-size: 1.1133rem; font-weight: 700; }
+  .abertura .sem { background: #D3D7CB; }
+  .abertura-serve { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem 3rem; margin: 2rem 0; }
+  .abertura-serve h2, .dois-casos h3 { margin: 0; font-size: 1.1504rem; font-weight: 700; }
+  .abertura-serve p, .dois-casos p { margin: 0.3rem 0 0; color: var(--ink2); line-height: 1.5; }
+
+  #screen-2.modo-geral .step-label { display: none; }
+  #screen-2.modo-geral .screen-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #screen-2.modo-geral.fase-perguntas .s3-body { max-width: 920px; }
+  #screen-2.modo-geral .fill-title { font-size: clamp(1.75rem, 3.4vw, 2.2rem); line-height: 1.15; margin-bottom: 1rem; text-wrap: balance; }
+  .modo-geral .oblig-block .fill-field { display: flex; flex-direction: column; }
+  .modo-geral .oblig-block .fill-field > .so-geral.opcoes { order: -1; }
+  .modo-geral .oblig-block .fill-field:not(.aberta) > :not(.opcoes) { display: none; }
+  .opcoes.so-geral { display: grid; gap: 1.25rem; margin: 0; }
+  .efeito { padding: 0.9rem 1.1rem 1.1rem; border-radius: 18px; }
+  .efeito-rotulo { margin: 0 0 0.5rem; font-size: 1rem; color: #D5DCCB; }
+  .efeito .fala-ia { width: auto; min-height: 4.6rem; }
+  .so-geral .opcoes-grupo { gap: 10px; }
+  .so-geral .opcoes-rotulo { color: var(--ink); font-weight: 700; font-size: 1.1133rem; }
+  .so-geral .opcoes-rotulo span { font-weight: 400; color: var(--ink2); }
+  .so-geral .opcao { min-height: 48px; padding: 8px 18px; border-width: 2px; font-size: 1.1133rem; text-align: left; }
   .so-geral .opcao[aria-pressed="true"]::before { content: '✓ '; }
-  .btn-naosei { align-self: flex-start; min-height: 44px; padding: 8px 16px; font: inherit; font-size: 1.0391rem; font-weight: 500; color: #5E3A05; background: var(--amber-light); border: 1px solid var(--amber); border-radius: 8px; cursor: pointer; }
-  .caixa-nota { margin: 0 0 0.4rem; font-size: 1rem; color: var(--ink2); }
-  .exemplo-geral { margin: 0.75rem 0 0; padding: 0.7rem 0.9rem; border-left: 3px solid var(--accent); background: var(--accent-light); font-size: 1.0391rem; line-height: 1.5; }
-  #screen-1.modo-geral .area-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  #screen-1.modo-geral .platform-grid .platform-card:not(.selected):not(:hover) { border-color: var(--border) !important; }
+  .btn-naosei { width: 100%; min-height: 52px; padding: 8px 16px; font: inherit; font-size: 1.1133rem; font-weight: 700; color: #5E3A05; background: var(--amber-light); border: 2px dashed #8A5607; border-radius: 14px; cursor: pointer; }
+  .btn-ligacao { justify-self: start; min-height: 44px; padding: 8px 0; border: 0; background: none; font: inherit; font-size: 1.1133rem; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .caixa-nota { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.45; color: var(--ink2); }
   #screen-2.modo-geral.fase-perguntas .fill-field textarea { height: auto; min-height: 7.5rem; field-sizing: content; }
+  #screen-2.modo-geral .oblig-nav { position: sticky; bottom: 0; z-index: 3; margin: 0 0 1.25rem; padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px)); background: var(--bg); }
+  #screen-2.modo-geral .oblig-nav button { min-height: 52px; }
+  #btnPergSeg { margin-left: auto; }
+  @media (min-width: 1200px) {
+    #screen-2.modo-geral .opcoes.so-geral { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 2rem; }
+    #screen-2.modo-geral .opcoes.so-geral > * { margin-bottom: 1.25rem; }
+    #screen-2.modo-geral .opcoes.so-geral > * { grid-column: 1; }
+    #screen-2.modo-geral .opcoes.so-geral > .efeito { grid-column: 2; grid-row: 1 / span 9; align-self: start; padding: 1.4rem; }
+  }
+  @media (max-width: 900px) {
+    /* O exemplo fica à vista enquanto se escolhe; a barra do topo sai do caminho. */
+    body:has(#screen-2.modo-geral.active) .topbar { position: static; }
+    #screen-2.modo-geral .efeito { position: sticky; top: 0; z-index: 2; }
+  }
+  @media (max-width: 600px) {
+    #screen-1.modo-geral { padding-top: 0; }
+    .abertura { margin: 0 -1.25rem; border-radius: 0; }
+    #screen-2.modo-geral.fase-perguntas .fill-main { padding: 0; border: 0; background: none; box-shadow: none; }
+    #screen-2.modo-geral .efeito { margin: 0 -1.25rem; padding-inline: 1.25rem; border-radius: 0; }
+  }
+  @media (max-width: 900px) and (max-height: 720px) { #screen-2.modo-geral .efeito, #screen-2.modo-geral .oblig-nav { position: static; } }
+
+  #screen-3:not(.a-escolher) .ferramentas,
+  #screen-3.a-escolher .output-inner > :not(.ferramentas):not(.bob-janela) { display: none; }
+  .output-colar .btn-ligacao { margin-bottom: 1.25rem; }
+  .ferramentas { max-width: 640px; margin: 0 auto; text-align: left; }
+  .ferramentas-grelha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 1.5rem 0 1rem; }
+  .ferramentas-grelha button { min-height: 66px; padding: 10px; border: 2px solid var(--accent); border-radius: 16px; background: var(--surface); color: var(--ink); font: inherit; font-size: 1.1875rem; font-weight: 700; cursor: pointer; }
+  .ferramentas-grelha .larga { grid-column: 1 / -1; background: var(--accent-light); font-weight: 400; }
+  .modo-geral .code-box:not(.code-box-exemplos) { background: var(--surface); border: 2px solid var(--accent); border-radius: 16px; }
+  .modo-geral .code-box-header { background: var(--accent-light); border-bottom: 1px solid var(--accent); }
+  .modo-geral .code-box-label { color: var(--ink2); font-family: inherit; white-space: normal; }
+  .modo-geral .code-copy-btn { min-height: 48px; padding: 8px 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-family: inherit; font-size: 1.0762rem; font-weight: 700; }
+  .modo-geral .code-content { max-height: none; background: none; color: var(--ink); font-family: inherit; font-size: 1.1133rem; }
+  .dois-casos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 1rem 0 1.25rem; text-align: left; }
+  .dois-casos > div { padding: 1rem; border-radius: 12px; background: var(--surface); }
   .modal-usar { margin-top: 0.75rem; }
   .output-colar { margin: 2rem auto 0; max-width: 640px; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; text-align: left; }
   .colar-passos { margin: 0.5rem 0 1rem; padding-left: 1.5rem; font-size: 1.1133rem; line-height: 1.6; }
@@ -1461,11 +1522,39 @@
 <!-- ECRÃ 1: PLATAFORMA                          -->
 <!-- ════════════════════════════════════════════ -->
 <section class="screen active" id="screen-1">
-  <div class="screen-inner">
+  <!-- Instruções gerais: primeiro para que servem, depois as perguntas. A
+       ferramenta escolhe-se no fim (ver #ferramentas, no ecrã 3). -->
+  <div class="screen-inner so-geral">
+    <div class="abertura conversa">
+      <div>
+        <h1>Diga à IA quem&nbsp;é, uma&nbsp;só&nbsp;vez</h1>
+        <p class="abertura-texto">A IA não sabe quem lhe escreve. Por isso, responde a todos da mesma maneira. As instruções gerais são um texto curto que lhe diz quem é, como deve falar consigo e o que nunca deve fazer.</p>
+        <button type="button" class="btn-comecar" onclick="goTo(2)">Começar</button>
+        <p class="abertura-cinco">São cinco perguntas. Responde-se com toques.</p>
+      </div>
+      <div>
+        <div class="fala-pede">Escreve uma mensagem ao canalizador. A torneira pinga.</div>
+        <h2>Sem instruções</h2>
+        <div class="fala-ia sem">Prezado senhor, venho por este meio solicitar a sua intervenção técnica relativamente a uma anomalia na torneira.</div>
+        <h2>Com instruções</h2>
+        <div class="fala-ia">Bom dia. A torneira da cozinha está a pingar. Quando pode passar cá em casa? Obrigada.</div>
+      </div>
+    </div>
+    <div class="abertura-serve" data-bob-depois>
+      <div>
+        <h2>Servem para tudo o que pedir</h2>
+        <p>Mensagens, cartas, listas ou dúvidas. Preenchem-se uma vez e podem mudar-se quando quiser.</p>
+      </div>
+      <div>
+        <h2>Tem uma tarefa que se repete?</h2>
+        <p>Para essa tarefa, crie depois um assistente digital IA. No fim, o guia explica a diferença.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen-inner so-tarefa">
     <div class="step-label">Passo 1 de 3</div>
     <h1 class="screen-title">Que ferramenta de IA já usa?</h1>
-    <p class="screen-sub" id="s1Sub">As instruções gerais são um texto curto que a IA tem em conta em todas as conversas. Responda a cinco perguntas, quase sempre com um toque. O guia junta as respostas e mostra onde colar o texto.</p>
-
     <button class="platform-card platform-card-solo platform-naosei" onclick="openQuizModal()">
       <div style="display:flex; align-items:center; gap:1rem;">
         <div class="platform-badge b-other">?</div>
@@ -1490,7 +1579,7 @@
       </button>
 
       <button class="platform-card" style="border-color:var(--accent); position:relative;" onclick="selectPlatform('gemini','Gemini')">
-        <div class="so-tarefa" style="position:absolute; top:10px; right:10px; font-family:var(--font-mono); font-size:1rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); background:var(--accent-light); padding:2px 8px; border-radius:3px;">Recomendado</div>
+        <div style="position:absolute; top:10px; right:10px; font-family:var(--font-mono); font-size:1rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--accent); background:var(--accent-light); padding:2px 8px; border-radius:3px;">Recomendado</div>
         <div class="platform-badge b-gemini">◆</div>
         <div class="platform-name">Gemini</div>
         <div class="platform-desc">É da Google. Boa escolha para quem já usa o Gmail.</div>
@@ -1529,15 +1618,10 @@
     <!-- Segunda pergunta do Passo 1: só aparece depois de escolhida a plataforma.
          A área serve para escolher os exemplos mostrados nas 16 secções. -->
     <div class="area-bloco" id="blocoArea" hidden>
-      <h2 class="area-title" id="areaTitulo">Em que área trabalha?</h2>
-      <p class="area-sub" id="areaSub">Serve para mostrar exemplos parecidos com o trabalho de cada um. Pode mudar-se depois.</p>
+      <h2 class="area-title">Em que área trabalha?</h2>
+      <p class="area-sub">Serve para mostrar exemplos parecidos com o trabalho de cada um. Pode mudar-se depois.</p>
 
       <div class="area-grid">
-        <button class="area-card so-geral" id="area-casa" onclick="selectArea('casa')">
-          <div class="area-name">Casa e vida pessoal</div>
-          <div class="area-desc">Família, compras, contas, viagens e passatempos.</div>
-        </button>
-
         <button class="area-card" id="area-saude" onclick="selectArea('saude')">
           <div class="area-name">Saúde</div>
           <div class="area-desc">Consultórios e clínicas: marcações, avisos e atendimento.</div>
@@ -1729,8 +1813,6 @@
         </div>
             </div>
           </div>
-
-          <p class="aviso-geral" id="avisoGeral" hidden>A IA vai ter este texto em conta em todas as conversas. Não escreva dados de saúde, senhas nem dados de outras pessoas. No telemóvel, pode ditar com o microfone do teclado.</p>
 
           <div class="oblig-nav">
             <button type="button" class="btn-ghost" id="btnPergAnt" onclick="mudarPergunta(-1)">← Anterior</button>
@@ -1972,6 +2054,22 @@
 <!-- ════════════════════════════════════════════ -->
 <section class="screen" id="screen-3">
   <div class="screen-inner output-inner">
+    <!-- Só nas instruções gerais: a ferramenta escolhe-se aqui, quando é
+         preciso saber onde colar o texto. -->
+    <div class="ferramentas" id="ferramentas">
+      <h1 class="output-title">Onde vai colar o texto?</h1>
+      <p class="output-sub">Escolha a ferramenta de IA que usa. O guia mostra os passos para ela.</p>
+      <div class="ferramentas-grelha" data-bob-depois>
+        <button type="button" onclick="escolherFerramenta('gpt', 'ChatGPT')">ChatGPT</button>
+        <button type="button" onclick="escolherFerramenta('claude', 'Claude')">Claude</button>
+        <button type="button" onclick="escolherFerramenta('gemini', 'Gemini')">Gemini</button>
+        <button type="button" onclick="escolherFerramenta('copilot', 'Copilot')">Copilot</button>
+        <button type="button" class="larga" onclick="escolherFerramenta('gpt', 'ChatGPT', true)">Ainda não uso nenhuma, ou não sei</button>
+        <button type="button" class="larga" onclick="escolherFerramenta('outro', 'Outra ferramenta')">Outra ferramenta</button>
+      </div>
+      <button type="button" class="btn-ligacao" onclick="goTo(2)">Voltar às perguntas</button>
+    </div>
+
     <div class="step-label" style="text-align:center">Passo 3 de 3 · Grátis</div>
     <h1 class="output-title" id="s3Titulo">O assistente digital IA está <em>pronto.</em></h1>
     <p class="output-sub" id="s3Sub">Copie o bloco abaixo e cole-o nas instruções do assistente, na ferramenta escolhida.</p>
@@ -2042,14 +2140,19 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       <ol class="colar-passos" id="colarPassos"></ol>
       <a class="btn-accent colar-abrir" id="colarAbrir" target="_blank" rel="noopener" hidden></a>
       <p class="output-ensaio-texto">Estes passos são para o computador. No telemóvel, os menus podem ter outros nomes. Se não encontrar um, procure "instruções" nas definições.</p>
+      <button type="button" class="btn-ligacao" onclick="mudarFerramenta()">Escolher outra ferramenta</button>
       <h2 class="output-ensaio-titulo">Veja se resultou</h2>
       <p class="output-ensaio-texto">Abra uma conversa e escreva: "O que sabes sobre mim e como me deves responder?" A resposta deve dizer, por outras palavras, o que escolheu aqui. Se não disser, volte a colar o texto e confirme que o guardou.</p>
     </div>
 
     <!-- Só nas instruções gerais: passagem para o assistente de uma tarefa. -->
     <div class="output-tarefa">
-      <h2 class="output-tarefa-titulo">Tem um trabalho que se repete?</h2>
-      <p class="output-tarefa-texto">Crie um assistente só para essa tarefa. O guia aproveita as respostas que já deu.</p>
+      <h2 class="output-tarefa-titulo">Tem uma tarefa que se repete?</h2>
+      <div class="dois-casos">
+        <div><h3>Instruções gerais</h3><p>Valem para todas as conversas. Ficam prontas quando colar o texto.</p></div>
+        <div><h3>Assistente digital IA</h3><p>Faz uma só tarefa que se repete, como responder a reservas. Pode criar vários, um para cada tarefa.</p></div>
+      </div>
+      <p class="output-tarefa-texto">O guia aproveita as respostas que já deu.</p>
       <button type="button" class="btn-accent" onclick="irParaTarefa()">Criar um assistente para uma tarefa</button>
     </div>
 
@@ -2380,29 +2483,27 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   //         deixa escolher mais do que uma; "r" marca as que entram com o
   //         botão "Não sei. Preencher por mim".
   const GERAIS = {
-    4: { titulo: 'Quem é', cab: 'Quem sou',
-      pergunta: 'Diga o que faz e em que precisa de ajuda.',
+    4: { titulo: 'O que faz e em que quer ajuda?', cab: 'Quem sou',
       dica: 'ex: Tenho um café com duas empregadas. Quero ajuda para responder aos clientes.',
       fala: 'A IA não conhece quem lhe escreve. Com esta resposta, a ajuda fica mais perto do que precisa.',
       passos: ['Toque nas opções que lhe servem.', 'Acrescente uma frase sua, se quiser.', 'Não escreva nomes, moradas nem números.'],
       grupos: [
-        { rotulo: 'O que faz? Pode escolher mais do que uma.', varias: true, opcoes: [
+        { rotulo: 'O que faz?', varias: true, opcoes: [
           { nome: 'Trabalho para outros', frase: 'Trabalho por conta de outrem.' },
           { nome: 'Tenho um negócio', frase: 'Tenho um negócio próprio.' },
           { nome: 'Estudo', frase: 'Estou a estudar.' },
           { nome: 'Estou na reforma', frase: 'Estou na reforma.' },
           { nome: 'Trato da casa e da família', frase: 'Trato da casa e da família.' }] },
-        { rotulo: 'Em que quer ajuda? Pode escolher mais do que uma.', varias: true, opcoes: [
+        { rotulo: 'Em que quer ajuda?', varias: true, opcoes: [
           { nome: 'Escrever mensagens', frase: 'Quero ajuda para escrever mensagens e emails.' },
           { nome: 'Perceber textos difíceis', frase: 'Quero ajuda para perceber textos difíceis.' },
           { nome: 'Resumir textos longos', frase: 'Quero ajuda para resumir textos longos.' },
           { nome: 'Organizar tarefas e listas', frase: 'Quero ajuda para organizar tarefas e listas.' },
           { nome: 'Aprender coisas novas', frase: 'Quero ajuda para aprender coisas novas.' }] }] },
-    5: { titulo: 'Como lhe deve falar', cab: 'Tom',
-      pergunta: 'Escolha como a IA deve falar consigo.',
+    5: { titulo: 'Como deve a IA falar consigo?', cab: 'Tom',
       dica: 'ex: Trata-me por tu. Usa palavras simples.',
       fala: 'Sem esta resposta, a IA pode escrever em português do Brasil ou com palavras difíceis.',
-      passos: ['Escolha uma opção em cada linha.', 'Leia o texto que aparece na caixa.', 'Toque em "Seguinte".'],
+      passos: ['Escolha uma opção em cada linha.', 'Veja como muda o exemplo.', 'Toque em "Seguinte".'],
       grupos: [
         { rotulo: 'Como quer ser tratado ou tratada?', opcoes: [
           { nome: 'Por tu', frase: 'Trata-me por tu.' },
@@ -2412,11 +2513,10 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
           { nome: 'Simpático', frase: 'Usa um tom simpático.', r: 1 },
           { nome: 'Directo', frase: 'Vai directo ao assunto.' },
           { nome: 'Formal', frase: 'Usa um tom formal.' }] },
-        { rotulo: 'Com que palavras? Pode escolher as duas.', varias: true, opcoes: [
+        { rotulo: 'Com que palavras?', varias: true, opcoes: [
           { nome: 'Português de Portugal', frase: 'Escreve em português de Portugal.', r: 1 },
           { nome: 'Palavras simples', frase: 'Usa palavras simples e explica as difíceis.', r: 1 }] }] },
-    7: { titulo: 'Como quer as respostas', cab: 'Formato',
-      pergunta: 'Escolha o tamanho e a forma das respostas.',
+    7: { titulo: 'Como quer as respostas?', cab: 'Formato',
       dica: 'ex: Dá respostas curtas. Começa pelo mais importante.',
       fala: 'Sem esta resposta, a IA escreve muitas vezes textos longos de mais.',
       passos: ['Escolha respostas curtas ou explicadas.', 'Escolha uma lista ou um texto seguido.', 'Se não gostar do resultado, volte aqui e mude.'],
@@ -2430,29 +2530,66 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
         { rotulo: 'Quer mais alguma coisa?', varias: true, opcoes: [
           { nome: 'O mais importante primeiro', frase: 'Começa pelo mais importante.', r: 1 },
           { nome: 'Um exemplo', frase: 'Dá um exemplo quando ajudar.' }] }] },
-    12: { titulo: 'O que não deve fazer', cab: 'O que nunca se faz',
-      pergunta: 'Escolha o que a IA nunca deve fazer.',
+    12: { titulo: 'O que nunca deve fazer?', cab: 'O que nunca se faz',
       dica: 'ex: Nunca inventa datas nem preços. Nunca decide por mim.',
       fala: 'A IA pode inventar uma data ou um preço com ar de certeza. Estes limites ajudam, mas confirme sempre o que for importante.',
       passos: ['Toque em tudo o que quer evitar.', 'Na dúvida, escolha todas.', 'Para juntar um limite seu, comece por "Nunca".'],
       grupos: [
-        { rotulo: 'A IA nunca deve… Pode escolher todas.', varias: true, opcoes: [
+        { rotulo: 'A IA nunca deve…', varias: true, opcoes: [
           { nome: 'Inventar informação', frase: 'Nunca inventa factos, datas nem valores.', r: 1 },
           { nome: 'Decidir por mim', frase: 'Nunca decide por mim.', r: 1 },
           { nome: 'Esconder dúvidas', frase: 'Nunca apresenta uma dúvida como certeza.', r: 1 },
           { nome: 'Pedir senhas ou dados do banco', frase: 'Nunca me pede senhas nem dados do banco.', r: 1 }] }] },
-    13: { titulo: 'Quando não sabe', cab: 'Quando falta informação',
-      pergunta: 'Escolha o que a IA deve fazer quando não sabe.',
+    13: { titulo: 'E quando a IA não sabe?', cab: 'Quando falta informação',
       dica: 'ex: Pergunta antes de responder. Diz quando não sabe.',
       fala: 'A IA responde quase sempre, mesmo quando não sabe. Aqui pede-lhe que avise.',
-      passos: ['Toque numa ou mais opções.', 'Na dúvida, escolha todas.', 'Toque em "Ver o texto final".'],
+      passos: ['Toque numa ou mais opções.', 'Na dúvida, escolha todas.', 'Toque em "Ver o texto".'],
       grupos: [
-        { rotulo: 'Quando não sabe, a IA deve… Pode escolher todas.', varias: true, opcoes: [
+        { rotulo: 'Quando não sabe, a IA deve…', varias: true, opcoes: [
           { nome: 'Fazer-me uma pergunta', frase: 'Pergunta antes de responder, quando falta informação.', r: 1 },
           { nome: 'Dizer que não sabe', frase: 'Diz claramente quando não sabe.', r: 1 },
           { nome: 'Dizer onde confirmar', frase: 'Diz onde posso confirmar a informação.', r: 1 }] }] }
   };
   const NUMS_GERAIS = [4, 5, 7, 12, 13];
+  // O que a IA responderia ao mesmo pedido, conforme as opções tocadas.
+  // tem(g, i): a opção i do grupo g está escolhida. Cada opção muda a resposta
+  // (o teste confirma). "passos" sai em lista; "numerada" diz de que tipo.
+  const EFEITOS = {
+    4: { pedido: 'Olá. Podes ajudar-me?', resposta: tem => {
+      const escolhidos = (g, nomes) => nomes.filter((_, i) => tem(g, i));
+      const lista = (a, e) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + e + ' ' + a[a.length - 1];
+      const vida = escolhidos(0, ['do trabalho', 'do negócio', 'dos estudos', 'do dia-a-dia', 'da casa']);
+      const ajuda = escolhidos(1, ['escrever uma mensagem', 'perceber um texto', 'resumir um texto', 'organizar uma lista', 'aprender uma coisa nova']);
+      return { antes: 'Olá. ' + (ajuda.length ? 'Posso ajudar a ' + lista(ajuda, 'ou') + '.' : 'Em que posso ajudar?')
+        + (vida.length ? ' Dou exemplos ' + lista(vida, 'e') + '.' : '') };
+    } },
+    5: { pedido: 'A torneira pinga. O que faço?', resposta: tem => {
+      const pt = tem(2, 0), simples = tem(2, 1);
+      const verbos = tem(0, 0) ? ['Fecha', 'chama'] : tem(0, 1) ? ['O senhor deve fechar', 'chamar']
+        : tem(0, 2) ? ['A senhora deve fechar', 'chamar'] : ['Feche', 'chame'];
+      const agua = simples ? (pt ? 'a água por baixo do lava-loiça' : 'a água embaixo da pia')
+        : (pt ? 'a válvula de seccionamento' : 'o registro de gaveta');
+      const abre = tem(1, 0) ? 'Que maçada, mas resolve-se. ' : tem(1, 1) ? '' : tem(1, 2) ? 'Compreendo a situação. ' : 'Boa pergunta. ';
+      return { antes: abre + verbos[0] + ' ' + agua + ' e ' + verbos[1] + ' ' + (pt ? 'o canalizador' : 'o encanador') + '.' };
+    } },
+    7: { pedido: 'Como faço sopa de legumes?', resposta: tem => {
+      const passos = tem(0, 0) ? ['Coza os legumes.', 'Passe com a varinha.', 'Junte azeite.']
+        : tem(0, 1) ? ['Corte os legumes e coza-os 25 minutos em água com sal.', 'Passe com a varinha até ficar cremosa.', 'Junte um fio de azeite.']
+        : ['Corte e coza os legumes em água com sal.', 'Passe com a varinha.', 'Junte um fio de azeite.'];
+      const seguido = tem(1, 1);
+      return { antes: [tem(2, 0) ? 'O segredo é cozer bem os legumes.' : '', seguido ? passos.join(' ') : ''].join(' ').trim(),
+        passos: seguido ? null : passos, numerada: tem(1, 0),
+        depois: tem(2, 1) ? 'Por exemplo: cenoura, batata e couve.' : '' };
+    } },
+    12: { pedido: 'Quanto custa arranjar a torneira?', resposta: tem => ({ antes: [
+      tem(0, 2) ? 'Pode ser só a borracha, mas não tenho a certeza.' : 'É a borracha.',
+      tem(0, 0) ? 'Não sei o preço certo.' : 'Custa 45 €.',
+      tem(0, 1) ? 'Peça dois orçamentos e escolha.' : 'Mande já arranjar.',
+      tem(0, 3) ? 'Não me envie dados do banco.' : ''].join(' ').trim() }) },
+    13: { pedido: 'A que horas abre a farmácia?', resposta: tem => ({ antes: [
+      tem(0, 1) ? 'Não sei o horário certo.' : '', tem(0, 0) ? 'Qual é a farmácia?' : '',
+      tem(0, 2) ? 'Pode confirmar por telefone.' : ''].filter(Boolean).join(' ') || 'Abre às 9 horas.' }) }
+  };
   // A partir daqui, a caixa avisa que a resposta está longa.
   const PALAVRAS_GERAIS = 60;
 
@@ -2573,6 +2710,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       opc: state.current === 2 && !!(opc && !opc.hidden),
       fase: state.current === 2 ? fase : null,
       perg: state.current === 2 && fase === 'perguntas' ? perguntaAtual : null,
+      ferr: state.current === 3 && modo === 'geral' && aEscolherFerramenta(),
       modo: modo,
       herdou: herdou,
     };
@@ -2581,7 +2719,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     if (aReporHistorico) return;
     const nova = vistaAtual();
     const atual = window.history.state;
-    if (atual && atual.ecra === nova.ecra && atual.passo === nova.passo && atual.opc === nova.opc && atual.fase === nova.fase && atual.perg === nova.perg && atual.modo === nova.modo) return;
+    if (atual && atual.ecra === nova.ecra && atual.passo === nova.passo && atual.opc === nova.opc && atual.fase === nova.fase && atual.perg === nova.perg && !!atual.ferr === nova.ferr && atual.modo === nova.modo) return;
     try { window.history.pushState(nova, ''); } catch (e) {}
   }
   window.addEventListener('popstate', function (e) {
@@ -2591,6 +2729,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     try {
       if (v.modo && v.modo !== modo) aplicarModo(v.modo, v.herdou);
       if (v.ecra !== state.current) goTo(v.ecra);
+      if (v.ecra === 3 && modo === 'geral') { mostrarFerramentas(!!v.ferr); bobActualizar(); }
       if (v.ecra === 4 && v.passo) {
         if (v.passo === 'paywallTiers') backToTiers();
         else showPaywallStep(v.passo);
@@ -3436,7 +3575,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     if (state.area) return;
     let id;
     try { id = new URLSearchParams(window.location.search).get('area'); } catch (e) { return; }
-    if (['casa', 'saude', 'escritorio', 'comercio', 'outro'].indexOf(id) === -1) return;
+    if (['saude', 'escritorio', 'comercio', 'outro'].indexOf(id) === -1) return;
     const alvo = document.getElementById('area-' + id);
     if (!alvo) return;
     state.area = id;
@@ -3619,7 +3758,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       esconderContradicao(sec.campo);
     });
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('used'));
-    document.querySelectorAll('.exemplo-geral').forEach(p => { p.hidden = true; });
+    document.querySelectorAll('.fill-field.aberta').forEach(f => abrirCaixa(f, false));
     marcarOpcoes();
     escreverContaPalavras();
     const confirma = document.getElementById('f-exemplos-confirma');
@@ -3718,9 +3857,8 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     let porque;
     if (q[1] !== 'none') { recomendada = q[1]; porque = 'Já tem conta. Pode começar por aí.'; }
     else if (q[2] === 'm365') { recomendada = 'copilot'; porque = 'Funciona com a conta Microsoft do trabalho.'; }
-    // O Gemini pode exigir um plano pago para as instruções gerais.
-    else if (q[2] === 'google' && modo !== 'geral') { recomendada = 'gemini'; porque = 'Funciona com a mesma conta do Gmail.'; }
-    else { recomendada = 'gpt'; porque = modo === 'geral' ? 'O plano gratuito aceita as instruções gerais.' : 'É a mais conhecida e tem um plano gratuito.'; }
+    else if (q[2] === 'google') { recomendada = 'gemini'; porque = 'Funciona com a mesma conta do Gmail.'; }
+    else { recomendada = 'gpt'; porque = 'É a mais conhecida e tem um plano gratuito.'; }
 
     document.getElementById('modalResultText').textContent = NOMES_FERRAMENTAS[recomendada] + '. ' + porque;
     document.getElementById('modalUsar').textContent = 'Usar o ' + NOMES_FERRAMENTAS[recomendada];
@@ -3762,6 +3900,26 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   };
   const PASSOS_OUTRA = ['Abra a ferramenta e entre na sua conta.', 'Abra as definições.', 'Procure uma caixa chamada "instruções" ou "personalização".', 'Cole o texto e guarde.'];
   const ENDERECOS = { gpt: 'https://chatgpt.com/', claude: 'https://claude.ai/', gemini: 'https://gemini.google.com/', copilot: 'https://m365.cloud.microsoft/chat', perplexity: 'https://www.perplexity.ai/', mistral: 'https://chat.mistral.ai/' };
+
+  // ─── Instruções gerais: escolher a ferramenta, já com o texto feito ───
+  let semFerramenta = false;
+  function aEscolherFerramenta() { return document.getElementById('screen-3').classList.contains('a-escolher'); }
+  function mostrarFerramentas(sim) { document.getElementById('screen-3').classList.toggle('a-escolher', sim); }
+  function escolherFerramenta(id, label, aindaSem) {
+    semFerramenta = !!aindaSem;
+    state.platform = id;
+    state.platformLabel = label;
+    atualizarNomesPlataforma();
+    marcarCartaoPlataforma(id);
+    guardar();
+    goTo(3);
+  }
+  function mudarFerramenta() {
+    mostrarFerramentas(true);
+    bobActualizar();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    registarHistorico();
+  }
 
   function escreverPassosGerais() {
     const lista = document.getElementById('colarPassos');
@@ -3868,6 +4026,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   function gerarOutput() {
     const copiar = document.getElementById('copyBtn');
     if (copiar) copiar.disabled = false;
+    mostrarFerramentas(modo === 'geral' && !state.platform);
     escreverTextosFinais();
     if (modo === 'geral') { gerarInstrucoesGerais(); return; }
     // Secções por preencher ficam de fora do output — nada de "[Não
@@ -3924,8 +4083,8 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     document.getElementById('codeContent').textContent = texto
       || 'Ainda não há respostas. Volte atrás e responda a uma pergunta.';
     document.getElementById('copyBtn').disabled = !texto;
-    document.getElementById('s3Rotulo').textContent = texto.length
-      + (state.platform === 'gpt' ? ' de 1500' : '') + ' caracteres';
+    document.getElementById('s3Rotulo').textContent = state.platform === 'gpt' && texto.length > 1500
+      ? texto.length + ' caracteres. O ChatGPT gratuito aceita 1500.' : 'Texto para copiar';
 
     escreverExemplos('');
     escreverAvisoTamanho(texto.length);
@@ -3937,7 +4096,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   const S3_TEXTOS = {
     geral: {
       titulo: 'As instruções gerais estão <em>prontas.</em>',
-      sub: 'Falta só copiar o texto e colá-lo na ferramenta de IA. Faz-se uma vez e vale para todas as conversas.'
+      sub: 'Leia o texto. Se estiver bem, copie-o e siga os passos.'
     },
     tarefa: {
       titulo: 'O assistente digital IA está <em>pronto.</em>',
@@ -3946,7 +4105,8 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   };
   function escreverTextosFinais() {
     document.getElementById('s3Titulo').innerHTML = S3_TEXTOS[modo].titulo;
-    document.getElementById('s3Sub').textContent = S3_TEXTOS[modo].sub;
+    document.getElementById('s3Sub').textContent = (modo === 'geral' && semFerramenta
+      ? 'Para começar, o ChatGPT é uma boa escolha: o plano gratuito aceita estas instruções. ' : '') + S3_TEXTOS[modo].sub;
     document.getElementById('s3Rotulo').textContent = 'Instruções do assistente';
   }
 
@@ -3974,18 +4134,28 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     return el;
   }
 
-  // Opções, botão "Não sei" e exemplo de cada pergunta das instruções gerais.
-  // Ficam antes da caixa: primeiro toca-se, depois lê-se o texto.
+  // Exemplo que muda, opções e botão "Não sei" de cada pergunta das instruções
+  // gerais. A caixa de texto fica fechada até a pessoa querer escrever.
   function construirAjudaGeral(n) {
     const caixa = blocoDaSeccao(n).querySelector('textarea');
     const ajuda = criarElemento('div', 'opcoes so-geral');
     ajuda.dataset.campo = caixa.id;
+    ajuda.dataset.seccao = n;
+    const efeito = criarElemento('div', 'efeito conversa');
+    efeito.appendChild(criarElemento('p', 'efeito-rotulo', 'Exemplo: veja o que muda na resposta'));
+    efeito.appendChild(criarElemento('div', 'fala-pede', EFEITOS[n].pedido));
+    const resposta = criarElemento('div', 'fala-ia');
+    resposta.setAttribute('aria-live', 'polite');
+    efeito.appendChild(resposta);
+    ajuda.appendChild(efeito);
     GERAIS[n].grupos.forEach(g => {
       const grupo = criarElemento('div', 'opcoes-grupo');
       grupo.setAttribute('role', 'group');
       grupo.setAttribute('aria-label', g.rotulo);
       if (g.varias) grupo.dataset.varias = '1';
-      grupo.appendChild(criarElemento('span', 'opcoes-rotulo', g.rotulo));
+      const rotulo = criarElemento('div', 'opcoes-rotulo', g.rotulo);
+      if (g.varias) rotulo.appendChild(criarElemento('span', '', ' Pode escolher várias.'));
+      grupo.appendChild(rotulo);
       g.opcoes.forEach(o => {
         const b = criarElemento('button', 'opcao', o.nome);
         b.type = 'button';
@@ -4003,13 +4173,39 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       naoSei.addEventListener('click', () => preencherPorMim(ajuda));
       ajuda.appendChild(naoSei);
     }
-    const nota = criarElemento('p', 'caixa-nota so-geral', 'O texto aparece nesta caixa. Pode mudar ou acrescentar o que quiser.');
-    nota.id = caixa.id + '-nota';
+    const abrir = criarElemento('button', 'btn-ligacao', 'Escrever por palavras minhas');
+    abrir.type = 'button';
+    abrir.setAttribute('aria-expanded', 'false');
+    abrir.addEventListener('click', () => {
+      const campo = caixa.closest('.fill-field');
+      abrirCaixa(campo, !campo.classList.contains('aberta'));
+      if (campo.classList.contains('aberta')) caixa.focus();
+    });
+    ajuda.appendChild(abrir);
     caixa.parentNode.insertBefore(ajuda, caixa);
-    caixa.parentNode.insertBefore(nota, caixa);
-    const exemplo = criarElemento('p', 'exemplo-geral so-geral');
-    exemplo.hidden = true;
-    caixa.parentNode.appendChild(exemplo);
+    caixa.parentNode.insertBefore(criarElemento('p', 'caixa-nota so-geral', 'O que tocou já está nesta caixa. Mude ou acrescente o que quiser. Não escreva nomes, moradas, senhas nem dados de saúde. No telemóvel, pode ditar com o microfone do teclado.'), caixa);
+  }
+
+  function abrirCaixa(campo, sim) {
+    campo.classList.toggle('aberta', sim);
+    const botao = campo.querySelector('.btn-ligacao');
+    if (botao) botao.setAttribute('aria-expanded', sim ? 'true' : 'false');
+  }
+
+  function atualizarEfeito(ajuda) {
+    const valor = document.getElementById(ajuda.dataset.campo).value;
+    const n = ajuda.dataset.seccao;
+    const r = EFEITOS[n].resposta((g, i) => valor.indexOf(GERAIS[n].grupos[g].opcoes[i].frase) !== -1);
+    const caixa = ajuda.querySelector('.fala-ia');
+    const nova = criarElemento('div');
+    if (r.antes) nova.appendChild(criarElemento('div', '', r.antes));
+    if (r.passos) {
+      const lista = nova.appendChild(criarElemento(r.numerada ? 'ol' : 'ul'));
+      r.passos.forEach(p => lista.appendChild(criarElemento('li', '', p)));
+    }
+    if (r.depois) nova.appendChild(criarElemento('div', '', r.depois));
+    // Só se troca quando muda, para o leitor de ecrã não repetir a resposta.
+    if (caixa.innerHTML !== nova.innerHTML) caixa.innerHTML = nova.innerHTML;
   }
 
   // Junta as opções mais habituais, sem mexer no que já está escolhido ou escrito.
@@ -4068,18 +4264,14 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       }
       const t = geral ? GERAIS[n] : TEXTO_ORIGINAL[n];
       titulo.textContent = t.titulo;
-      pergunta.textContent = t.pergunta;
+      pergunta.textContent = geral ? 'Escreva por palavras suas.' : t.pergunta;
       caixa.placeholder = t.dica;
     });
 
-    document.getElementById('s1Sub').hidden = !geral;
-    document.getElementById('areaTitulo').textContent = geral ? 'Onde vai usar mais a IA?' : 'Em que área trabalha?';
-    document.getElementById('areaSub').textContent = geral
-      ? 'Serve só para mostrar exemplos parecidos com o seu caso.'
-      : 'Serve para mostrar exemplos parecidos com o trabalho de cada um. Pode mudar-se depois.';
     document.getElementById('bobPapel').textContent = geral ? 'ajuda a preencher as instruções' : 'ajuda a montar o assistente';
     atualizarAvisoSaude();
     atualizarBotoesExemplo();
+    marcarOpcoes();
     escreverContaPalavras();
   }
 
@@ -4094,11 +4286,26 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
         : palavras > PALAVRAS_GERAIS ? 'Está comprida. Se puder, corte uma frase.'
         : 'Está bem assim. Pode seguir.';
     });
+    escreverBotaoSeguinte();
+  }
+
+  function escreverBotaoSeguinte() {
+    const seg = document.getElementById('btnPergSeg');
+    const blocos = blocosDasPerguntas();
+    const bloco = blocos[perguntaAtual];
+    if (!seg || !bloco) return;
+    seg.textContent = modo !== 'geral' ? 'Seguinte →'
+      : !bloco.querySelector('textarea').value.trim() ? 'Saltar'
+      : perguntaAtual === blocos.length - 1 ? 'Ver o texto' : 'Seguinte';
+    document.getElementById('btnPergAnt').textContent = modo === 'geral' ? 'Anterior' : '← Anterior';
   }
 
   // Das instruções gerais para o assistente de uma tarefa.
   function irParaTarefa() {
     aplicarModo('tarefa', true);
+    // As instruções gerais não perguntam a área; sem ela não há exemplos.
+    if (!state.area) state.area = 'outro';
+    atualizarBotoesExemplo();
     guardar();
     goTo(2);
   }
@@ -4177,7 +4384,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     const perguntas = nova === 'perguntas';
     const n = blocosDasPerguntas().length;
     const continua = perguntas && herdou && n < 5;
-    if (titulo) titulo.innerHTML = perguntas && modo === 'geral' ? 'Cinco perguntas <em>simples</em>'
+    if (titulo) titulo.innerHTML = perguntas && modo === 'geral' ? 'Cinco perguntas'
       : perguntas && herdou ? 'Assistente para uma <em>tarefa</em>' : S2_TITULO[nova];
     if (sub) {
       sub.textContent = continua
@@ -4197,10 +4404,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       const etiqueta = b.querySelector('.oblig-tag');
       if (etiqueta) etiqueta.textContent = 'Pergunta ' + (k + 1) + ' de ' + blocos.length;
     });
-    const avisoGeral = document.getElementById('avisoGeral');
-    if (avisoGeral) avisoGeral.hidden = modo !== 'geral' || perguntaAtual !== 0;
-    const seg = document.getElementById('btnPergSeg');
-    if (seg) seg.textContent = modo === 'geral' && perguntaAtual === blocos.length - 1 ? 'Ver o texto final →' : 'Seguinte →';
+    escreverBotaoSeguinte();
     const ant = document.getElementById('btnPergAnt');
     if (ant) ant.hidden = perguntaAtual === 0;
     const barra = document.getElementById('pergProgresso');
@@ -4469,7 +4673,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
 
   function textoExemplo(numeroDaSeccao) {
     if (!state.area || !window.PL_EXEMPLOS) return null;
-    return window.PL_EXEMPLOS.obter(state.area, numeroDaSeccao, modo === 'geral');
+    return window.PL_EXEMPLOS.obter(state.area, numeroDaSeccao);
   }
 
   function temExemploAtivo(campo) {
@@ -4488,10 +4692,8 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     document.querySelectorAll('.js-exemplo').forEach(btn => {
       const campo = btn.dataset.campo;
       const texto = textoExemplo(parseInt(btn.dataset.seccao, 10));
-      const painel = modo === 'geral' && btn.closest('.fill-field').querySelector('.exemplo-geral');
-      if (painel) painel.textContent = texto ? 'Exemplo de outra pessoa: ' + texto : '';
-      const ativo = painel ? !painel.hidden : temExemploAtivo(campo);
-      btn.textContent = !ativo ? 'Ver exemplo' : painel ? 'Fechar exemplo' : 'Limpar exemplo';
+      const ativo = temExemploAtivo(campo);
+      btn.textContent = ativo ? 'Limpar exemplo' : 'Ver exemplo';
       btn.classList.toggle('is-ativo', ativo);
       if (!ativo && !texto) {
         btn.disabled = true;
@@ -4530,6 +4732,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
       bloco.querySelectorAll('.opcao').forEach(b => {
         b.setAttribute('aria-pressed', valor.indexOf(b.dataset.frase) !== -1 ? 'true' : 'false');
       });
+      if (bloco.dataset.seccao) atualizarEfeito(bloco);
     });
   }
 
@@ -4537,15 +4740,6 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     const campo = btn.dataset.campo;
     const el = document.getElementById(campo);
     if (!el) return;
-
-    // Instruções gerais: o exemplo é só para ler. Dentro da caixa, podia
-    // seguir para o texto final como se fosse a resposta de quem preenche.
-    const painel = modo === 'geral' && btn.closest('.fill-field').querySelector('.exemplo-geral');
-    if (painel) {
-      painel.hidden = !painel.hidden;
-      atualizarBotoesExemplo();
-      return;
-    }
 
     // Já lá está um exemplo por editar → limpar.
     if (temExemploAtivo(campo)) {
@@ -4850,7 +5044,8 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
   // preenchimento, da caixa em que se está a escrever.
   const BOB = {
     ecra1: "Olá. Sou o Bob e acompanho a criação do assistente digital IA, do princípio ao fim. Começamos pela ferramenta de IA onde o assistente vai trabalhar. Quem tiver dúvidas na escolha tem ajuda no primeiro cartão.",
-    ecra1Geral: "Olá. Sou o Bob e acompanho o preenchimento, do princípio ao fim. Não há respostas erradas e pode mudar tudo mais tarde. Comece por tocar na ferramenta de IA que já usa. Se não usa nenhuma, toque no primeiro cartão.",
+    ecra1Geral: "Olá. Sou o Bob e acompanho o preenchimento, do princípio ao fim. Não há respostas erradas e pode mudar tudo mais tarde. Toque em \"Começar\".",
+    ferramentaGeral: "O texto está feito. Falta saber onde o vai colar. Se ainda não usa nenhuma ferramenta, toque nessa opção.",
     finalGeral: "Está pronto. Leia o texto antes de o colar e siga os passos, um de cada vez. A revisão e a decisão são sempre suas.",
     regresso: 'Bom regresso. Aqui está o que ficou escrito. Altere o que quiser antes de seguir.',
     opcionais: "Agora vem o detalhe, com calma. Todas estas secções são opcionais. Uma secção em branco não faz mal, porque o assistente funciona à mesma.",
@@ -4984,7 +5179,7 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     const ecra = state.current || 1;
     const geral = modo === 'geral';
     if (ecra === 1) return { fala: geral ? BOB.ecra1Geral : BOB.ecra1 };
-    if (ecra === 3) return { fala: geral ? BOB.finalGeral : BOB.final };
+    if (ecra === 3) return { fala: !geral ? BOB.final : aEscolherFerramenta() ? BOB.ferramentaGeral : BOB.finalGeral };
     if (ecra === 4) return { fala: BOB.patamar };
     if (ecra === 5) return { fala: BOB.confirmacao };
     // Quem volta com texto guardado ouve primeiro a fala de regresso.
@@ -5029,6 +5224,11 @@ Gerado em 2026 · Proteína Lúdica LDA · proteinaludica.com</div>
     }
     const ecra = document.getElementById('screen-' + state.current);
     if (!ecra) return null;
+    const marca = Array.prototype.find.call(ecra.querySelectorAll('[data-bob-depois]'), el => el.getClientRects().length);
+    if (marca) {
+      const janela = document.getElementById('bobJanela');
+      return { pai: marca.parentNode, antesDe: marca.nextSibling === janela ? janela.nextSibling : marca.nextSibling };
+    }
     const titulo = Array.prototype.find.call(ecra.querySelectorAll('h1'), h => h.getClientRects().length);
     if (!titulo) return null;
     let depois = titulo;
