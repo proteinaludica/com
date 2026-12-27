@@ -1,5 +1,4 @@
-// Instruções gerais: cada opção muda o exemplo à vista, e o texto cabe nos
-// 1500 caracteres do ChatGPT gratuito.
+// Os dois caminhos do guia: instruções gerais e assistente para uma tarefa.
 // Correr: node --test criar-app/api/instrucoes-gerais.test.js
 'use strict';
 
@@ -10,13 +9,17 @@ const path = require('path');
 
 const ler = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const janela = {};
-new Function('window', ler('exemplos.js'))(janela);
+new Function('window', ler('perguntas.js'))(janela);
+const P = janela.PL_PERGUNTAS;
 const html = ler('index.html');
-const NUMS = JSON.parse(html.match(/const NUMS_GERAIS = (\[[^\]]+\])/)[1]);
+const TODAS = P.geral.concat(P.tarefa);
+const opcoesDe = (p) => p.grupos.flatMap((g) => g[2]);
 
-test('o guia tem cinco perguntas e os exemplos do assistente continuam iguais', () => {
-  assert.strictEqual(NUMS.length, 5);
-  assert.match(janela.PL_EXEMPLOS.obter('escritorio', 1), /Assistente de Prazos/);
+test('cada caminho tem cinco essenciais e várias opcionais, sem caixas repetidas', () => {
+  assert.strictEqual(P.essenciais, 5);
+  assert.ok(P.geral.length > 5 && P.tarefa.length > 5);
+  assert.strictEqual(new Set(TODAS.map((p) => p.campo)).size, TODAS.length);
+  TODAS.forEach((p) => assert.ok(p.titulo && p.cab && p.dica && p.bob, p.campo));
 });
 
 test('os passos finais dizem onde colar e não limitam o texto às conversas novas', () => {
@@ -27,34 +30,41 @@ test('os passos finais dizem onde colar e não limitam o texto às conversas nov
 });
 
 // As opções juntam e retiram frases por procura no texto da caixa.
-const fonte = html.match(/const GERAIS = (\{[\s\S]*?\n  \});/)[1];
-const GERAIS = new Function('return ' + fonte)();
-const frasesDe = (n, filtro) => GERAIS[n].grupos.flatMap((g) => g.opcoes).filter(filtro || (() => true)).map((o) => o.frase);
-
 test('nenhuma frase das opções está contida noutra da mesma caixa', () => {
-  for (const n of NUMS) {
-    const frases = frasesDe(n);
+  for (const p of TODAS) {
+    const frases = opcoesDe(p).map((o) => o[1]);
     frases.forEach((a, i) => frases.forEach((b, j) => assert.ok(i === j || !b.includes(a), a)));
   }
 });
 
-test('com todas as opções escolhidas, o texto cabe no ChatGPT gratuito', () => {
-  const texto = NUMS.map((n) => GERAIS[n].cab + ':\n' + frasesDe(n).join(' ')).join('\n\n');
+test('com todas as opções das cinco essenciais, o texto geral cabe no ChatGPT gratuito', () => {
+  const texto = P.geral.slice(0, 5).map((p) => p.cab + ':\n' + opcoesDe(p).map((o) => o[1]).join(' ')).join('\n\n');
   assert.ok(texto.length <= 1500, String(texto.length));
 });
 
-test('"Não sei" responde a todas as perguntas menos a primeira', () => {
-  assert.deepStrictEqual(NUMS.map((n) => frasesDe(n, (o) => o.r).length > 0), [false, true, true, true, true]);
+test('"Não sei" responde às essenciais gerais, menos à primeira', () => {
+  assert.deepStrictEqual(P.geral.slice(0, 5).map((p) => opcoesDe(p).some((o) => o[2])), [false, true, true, true, true]);
 });
 
 test('cada opção muda a resposta de exemplo da sua pergunta', () => {
-  const EFEITOS = new Function('return ' + html.match(/const EFEITOS = (\{[\s\S]*?\n  \});/)[1])();
-  for (const n of NUMS) {
-    assert.ok(EFEITOS[n].pedido);
-    const ver = (tem) => JSON.stringify(EFEITOS[n].resposta(tem));
+  for (const p of TODAS.filter((x) => x.pedido)) {
+    const ver = (tem) => JSON.stringify(p.resposta(tem));
     const nada = ver(() => false);
-    GERAIS[n].grupos.forEach((g, a) => g.opcoes.forEach((o, b) => {
-      assert.notStrictEqual(ver((x, y) => x === a && y === b), nada, o.nome);
+    p.grupos.forEach((g, a) => g[2].forEach((o, b) => {
+      assert.notStrictEqual(ver((x, y) => x === a && y === b), nada, p.campo + ': ' + o[0]);
     }));
   }
+});
+
+test('um rascunho antigo passa para as perguntas novas sem perder texto', () => {
+  const nomes = ['nome', 'missao', 'publico', 'contexto', 'tom', 'linguagem', 'estilo', 'onboarding', 'tarefas',
+    'fontes', 'emerg', 'redline', 'continuidade', 'dados', 'fecho', 'exemplos'];
+  const campos = Object.fromEntries(nomes.map((n) => ['f-' + n, 'texto de ' + n]));
+  const novo = P.converterRascunho({ v: 1, modo: 'tarefa', campos });
+  assert.strictEqual(novo.v, 2);
+  const tudo = Object.values(novo.campos).join('\n');
+  nomes.forEach((n) => assert.ok(tudo.includes('texto de ' + n), n));
+  Object.keys(novo.campos).forEach((c) => assert.ok(P.tarefa.some((p) => p.campo === c), c));
+  const geral = P.converterRascunho({ v: 1, modo: 'geral', campos: { 'f-contexto': 'Tenho um café.' } });
+  assert.strictEqual(geral.campos['f-contexto'], 'Tenho um café.');
 });

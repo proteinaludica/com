@@ -140,12 +140,11 @@ const GUIA_FALLBACK = {
   ],
 };
 
-// ─────────── FICHEIRO DE EXEMPLOS (secção 00 do wizard) ───────────
-// Quando o profissional preenche a secção 00, o wizard tira os exemplos das
-// instruções e entrega-os num ficheiro à parte (exemplos.txt). As instruções
-// passam a terminar com esta frase, que o wizard escreve sempre igual. O guia
-// detecta-a no próprio texto, sem campo novo no pedido nem na base de dados,
-// e por isso o passo extra também aparece quando o PDF é descarregado de novo.
+// ─────────── FICHEIRO DE EXEMPLOS (assistentes antigos) ───────────
+// Até às perguntas novas, o guia entregava os exemplos num ficheiro à parte
+// (exemplos.txt) e as instruções terminavam com esta frase. Hoje o exemplo vai
+// dentro do texto. Este passo fica para os assistentes já gravados, cujo PDF
+// pode ser descarregado de novo.
 const MARCA_EXEMPLOS = 'O ficheiro de exemplos, carregado no conhecimento do assistente';
 
 const PASSO_EXEMPLOS = {
